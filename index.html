@@ -747,7 +747,152 @@
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && !$("#authModal").hidden) closeModal();
       });
+<section id="live-preview" style="max-width: 760px; margin: 3rem auto; padding: 1.75rem; border: 1px solid #2a2a2e; border-radius: 14px; background: #121215; color: #f4f4f6; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <div>
+      <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #38bdf8; font-weight: 600;">Live Preview · Sweep.1</span>
+      <h2 style="margin: 0.25rem 0 0; font-size: 1.35rem;">Try Sweep.1 on your own CSV</h2>
+    </div>
+    <button id="load-sample-btn" type="button" style="background: #1f1f24; color: #e4e4e7; border: 1px solid #3f3f46; padding: 0.45rem 0.85rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem;">
+      Load sample CSV
+    </button>
+  </div>
 
+  <!-- CSV File Uploader -->
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+    <input type="file" id="csv-file-input" accept=".csv,.txt" style="flex: 1; padding: 0.55rem; background: #18181b; border: 1px dashed #3f3f46; border-radius: 8px; color: #d4d4d8;" />
+  </div>
+
+  <!-- Optional Question Box -->
+  <div style="display: flex; gap: 0.6rem; margin-bottom: 1rem;">
+    <input type="text" id="sweep-question" placeholder="Ask anything about your data (or leave blank for a full summary)..." style="flex: 1; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1px solid #3f3f46; background: #18181b; color: #fff; font-size: 0.95rem;" />
+    <button id="analyze-btn" type="button" style="background: #2563eb; color: #fff; border: none; padding: 0.7rem 1.25rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+      Analyse
+    </button>
+  </div>
+
+  <!-- Cleaned Stats & AI Output -->
+  <div id="sweep-stats" style="display: none; font-size: 0.82rem; color: #a1a1aa; background: #18181b; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 0.85rem; white-space: pre-wrap;"></div>
+  <div id="sweep-output" style="display: none; padding: 1rem 1.15rem; border-radius: 10px; background: #18181b; border-left: 3px solid #38bdf8; line-height: 1.6; font-size: 0.95rem; white-space: pre-wrap;"></div>
+</section>
+
+<script>
+(() => {
+  const WORKER_URL = "https://workers.dev";
+  let currentCsvText = "";
+
+  const fileInput = document.getElementById("csv-file-input");
+  const sampleBtn = document.getElementById("load-sample-btn");
+  const analyzeBtn = document.getElementById("analyze-btn");
+  const questionInput = document.getElementById("sweep-question");
+  const statsBox = document.getElementById("sweep-stats");
+  const outputBox = document.getElementById("sweep-output");
+
+  const SAMPLE_CSV = `region,month,sales
+north,jan,4210
+North,jan,4210
+south,jan,N/A
+south,feb,3980
+,feb,51o0
+north,mar,5460
+south,mar,4720`;
+
+  sampleBtn.addEventListener("click", () => {
+    currentCsvText = SAMPLE_CSV;
+    statsBox.style.display = "block";
+    statsBox.textContent = "Loaded sample: q1_sales_FINAL_v3 (2).csv (7 rows)";
+  });
+
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files.item(0);
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      currentCsvText = ev.target.result;
+      const lineCount = currentCsvText.trim().split(/\r?\n/).length - 1;
+      statsBox.style.display = "block";
+      statsBox.textContent = `Loaded: ${file.name} (${lineCount} rows)`;
+    };
+    reader.readAsText(file);
+  });
+
+  function cleanAndSummarizeCSV(rawText) {
+    const lines = rawText.trim().split(/\r?\n/).filter(l => l.trim() !== "");
+    if (lines.length < 2) return { summary: rawText, badge: "Raw text input" };
+
+    const headers = lines.at(0).split(",").map(h => h.trim());
+    const seen = new Set();
+    const cleanRows = [];
+    let duplicates = 0;
+    let broken = 0;
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines.at(i).split(",").map(c => c.trim());
+      if (cols.length !== headers.length || cols.some(c => c === "" || /^n\/a$/i.test(c) || /^null$/i.test(c))) {
+        broken++;
+        continue;
+      }
+      const normalizedKey = cols.map(c => c.toLowerCase()).join("|");
+      if (seen.has(normalizedKey)) {
+        duplicates++;
+        continue;
+      }
+      seen.add(normalizedKey);
+      cleanRows.push(cols);
+    }
+
+    const colStats = headers.map((h, idx) => {
+      const nums = cleanRows.map(r => Number(r.at(idx).replace(/,/g, ""))).filter(n => !Number.isNaN(n));
+      if (nums.length > 0 && nums.length >= cleanRows.length * 0.5) {
+        const sum = nums.reduce((a, b) => a + b, 0);
+        const avg = (sum / nums.length).toFixed(2);
+        const min = Math.min(...nums);
+        const max = Math.max(...nums);
+        return `- ${h}: count=${nums.length}, sum=${sum}, avg=${avg}, min=${min}, max=${max}`;
+      }
+      return `- ${h}: text column (${new Set(cleanRows.map(r => r.at(idx))).size} unique values)`;
+    });
+
+    const previewRows = [headers.join(", "), ...cleanRows.slice(0, 25).map(r => r.join(", "))].join("\n");
+    const badge = `Cleaned ${cleanRows.length} valid rows · Dropped ${duplicates} duplicate(s) & ${broken} broken row(s)`;
+
+    return {
+      badge,
+      summary: `${badge}\n\nColumn Math:\n${colStats.join("\n")}\n\nCleaned Rows (up to 25):\n${previewRows}`
+    };
+  }
+
+  analyzeBtn.addEventListener("click", async () => {
+    if (!currentCsvText) {
+      alert("Please upload a CSV file or click 'Load sample CSV' first.");
+      return;
+    }
+
+    const { badge, summary } = cleanAndSummarizeCSV(currentCsvText);
+    statsBox.style.display = "block";
+    statsBox.textContent = badge;
+    outputBox.style.display = "block";
+    outputBox.textContent = "Sweep.1 is analysing your data...";
+    analyzeBtn.disabled = true;
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          summary,
+          question: questionInput.value.trim()
+        })
+      });
+      const data = await res.json();
+      outputBox.textContent = data.reply || data.error || "No response returned.";
+    } catch (err) {
+      outputBox.textContent = "Error connecting to Sweep.1 API: " + err.message;
+    } finally {
+      analyzeBtn.disabled = false;
+    }
+  });
+})();
       updateAuthButtons();
     </script>
   </body>
