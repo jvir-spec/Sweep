@@ -9,19 +9,12 @@
     />
     <title>Sweep AI | Models that read your messy data (306M → 9B)</title>
     
-    <!-- Exact Vector Favicon matching the App Icon -->
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23b2ff00'/%3E%3Cpath fill='%2314150f' d='M40.5 24.5C40.5 29 43.5 32 48 32C43.5 32 40.5 35 40.5 39.5C40.5 35 37.5 32 33 32C37.5 32 40.5 29 40.5 24.5Z'/%3E%3Cpath fill='%2314150f' d='M27.5 38.5C27.5 43 30.5 46 35 46C30.5 46 27.5 49 27.5 53.5C27.5 49 24.5 46 20 46C24.5 46 27.5 43 27.5 38.5Z'/%3E%3Cpath fill='%2314150f' d='M72.2 24.1L58.1 44.5C57.1 45.9 55.1 46.3 53.7 45.3C52.3 44.3 51.9 42.3 52.9 40.9L67 20.5C68 19.1 70 18.7 71.4 19.7C72.8 20.7 73.2 22.7 72.2 24.1Z'/%3E%3Cpath fill='%2314150f' d='M47.8 49.2C44.5 44.8 55.8 38.2 64.8 44.5C67.5 46.4 67.2 49.8 64.5 52.2C58.8 48.2 53.2 48.2 47.8 49.2Z'/%3E%3Cpath fill='%2314150f' d='M45.5 54.2C51.8 53.2 58.5 53.8 64.2 57.8C66.8 61.5 67.2 67.8 65.5 73.5C61.2 74.8 57.2 71.8 54.8 68.2C51.5 74.2 45.8 77.2 40.2 74.8C37.8 72.2 36.8 67.8 36.2 64.2C30.2 70.8 23.5 67.2 24.5 60.5C25.8 57.2 34.8 54.8 45.5 54.2Z'/%3E%3C/svg%3E"
-    />
-    
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
     <style>
       :root {
         --paper: #efece2;
@@ -58,8 +51,7 @@
       :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
       .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
       .mono { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.02em; }
-      .logo { display: block; flex-shrink: 0; }
-
+      
       /* =========================================================
          EPIC INTRO OVERLAY & DATA SWEEP ANIMATION
          ========================================================= */
@@ -97,42 +89,22 @@
         text-align: center;
       }
       
-      /* Glowing Hologram Logo with Sparks */
-      .intro-logo-stage {
-        position: relative;
+      .intro-badge {
         display: inline-block;
-        margin-bottom: 24px;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--ink);
+        background: var(--lime);
+        padding: 6px 14px;
+        border-radius: 100px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 20px rgba(178, 255, 0, 0.4);
       }
-      .intro-logo-glow {
-        position: absolute;
-        inset: -20px;
-        background: radial-gradient(circle, rgba(178, 255, 0, 0.45) 0%, rgba(178, 255, 0, 0) 70%);
-        border-radius: 50%;
-        animation: pulseGlow 2.5s ease-in-out infinite alternate;
-        filter: blur(12px);
-      }
-      @keyframes pulseGlow {
-        0% { transform: scale(0.85); opacity: 0.4; }
-        100% { transform: scale(1.25); opacity: 0.9; }
-      }
-      .intro-logo-box {
-        position: relative;
-        width: 104px;
-        height: 104px;
-        margin: 0 auto;
-        transform-style: preserve-3d;
-        animation: floatHero 3s ease-in-out infinite alternate;
-      }
-      @keyframes floatHero {
-        0% { transform: translateY(0px) rotate(-2deg); }
-        100% { transform: translateY(-12px) rotate(4deg); }
-      }
-      .intro-logo-box svg {
-        filter: drop-shadow(0 14px 28px rgba(178, 255, 0, 0.35));
-      }
-
       .intro-title {
-        font-size: clamp(2.6rem, 7vw, 4.4rem);
+        font-size: clamp(2.8rem, 7.5vw, 4.8rem);
         font-weight: 800;
         line-height: 0.95;
         letter-spacing: -0.045em;
@@ -150,8 +122,7 @@
         max-width: 32em;
         margin-inline: auto;
       }
-
-      /* Cyber Parameter Upgrade Card */
+      /* Parameter Upgrade Card */
       .intro-param-deck {
         background: rgba(20, 21, 15, 0.85);
         border: 2px solid var(--lime);
@@ -215,7 +186,6 @@
         from { transform: translateX(-4px); }
         to { transform: translateX(6px); }
       }
-
       /* Live Cyber Console Output */
       .intro-console {
         font-family: var(--mono);
@@ -238,7 +208,6 @@
         animation: blinkDot 0.8s infinite;
       }
       @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-
       .intro-actions {
         display: flex;
         justify-content: center;
@@ -313,9 +282,24 @@
         border-bottom: 2px solid var(--line);
       }
       .header-inner { display: flex; align-items: center; gap: 28px; min-height: 68px; }
-      .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.28rem; letter-spacing: -0.03em; }
-      .brand:hover .logo { transform: rotate(-8deg) scale(1.08); }
-      .logo { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .brand { 
+        display: inline-flex; 
+        align-items: center; 
+        gap: 10px; 
+        font-weight: 800; 
+        font-size: 1.35rem; 
+        letter-spacing: -0.03em; 
+      }
+      .brand .brand-tag {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        background: var(--lime);
+        border: 1.5px solid var(--ink);
+        border-radius: 6px;
+        color: var(--ink);
+      }
       .main-nav { display: flex; gap: 26px; margin-left: auto; font-size: 0.95rem; font-weight: 500; }
       .main-nav a { padding: 4px 0; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 100% / 0 2px; transition: background-size 0.2s; }
       .main-nav a:hover { background-size: 100% 2px; }
@@ -606,7 +590,7 @@
       .end-side p { margin-bottom: 20px; color: #34362b; }
       .site-footer { border-top: 2px solid var(--ink); padding-block: 26px; }
       .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--soft); }
-      .footer-inner .brand { color: var(--ink); font-size: 1.1rem; }
+      .footer-inner .brand { color: var(--ink); font-size: 1.15rem; }
       .footer-inner a.mono:hover { color: var(--ink); text-decoration: underline; }
 
       /* ---------- Modal ---------- */
@@ -615,7 +599,6 @@
       .modal-card { position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; padding: 34px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--lime); }
       .modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 8px; background: transparent; font-size: 1.2rem; line-height: 1; }
       .modal-close:hover { background: var(--paper-dark); }
-      .modal-card .logo { margin-bottom: 16px; }
       .modal-card h2 { font-size: 2.2rem; margin-bottom: 8px; }
       .modal-intro { color: var(--soft); font-size: 0.95rem; }
       .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0 18px; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
@@ -672,46 +655,17 @@
     </style>
   </head>
   <body class="intro-active">
-
-    <!-- =========================================================
-         EXACT SVG LOGO SYMBOL (Matching Image)
-         ========================================================= -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <symbol id="sweep-logo" viewBox="0 0 100 100">
-        <!-- Rounded Squircle Neon Lime Base -->
-        <rect width="100" height="100" rx="26" fill="#b2ff00" />
-        <!-- Top Sparkle Star -->
-        <path fill="#14150f" d="M40.5 24.5C40.5 29 43.5 32 48 32C43.5 32 40.5 35 40.5 39.5C40.5 35 37.5 32 33 32C37.5 32 40.5 29 40.5 24.5Z" />
-        <!-- Left Sparkle Star -->
-        <path fill="#14150f" d="M27.5 38.5C27.5 43 30.5 46 35 46C30.5 46 27.5 49 27.5 53.5C27.5 49 24.5 46 20 46C24.5 46 27.5 43 27.5 38.5Z" />
-        <!-- Broom Handle -->
-        <path fill="#14150f" d="M72.2 24.1L58.1 44.5C57.1 45.9 55.1 46.3 53.7 45.3C52.3 44.3 51.9 42.3 52.9 40.9L67 20.5C68 19.1 70 18.7 71.4 19.7C72.8 20.7 73.2 22.7 72.2 24.1Z" />
-        <!-- Broom Collar Cap -->
-        <path fill="#14150f" d="M47.8 49.2C44.5 44.8 55.8 38.2 64.8 44.5C67.5 46.4 67.2 49.8 64.5 52.2C58.8 48.2 53.2 48.2 47.8 49.2Z" />
-        <!-- Curved Sweeping Bristles (3 Tooth Flare) -->
-        <path fill="#14150f" d="M45.5 54.2C51.8 53.2 58.5 53.8 64.2 57.8C66.8 61.5 67.2 67.8 65.5 73.5C61.2 74.8 57.2 71.8 54.8 68.2C51.5 74.2 45.8 77.2 40.2 74.8C37.8 72.2 36.8 67.8 36.2 64.2C30.2 70.8 23.5 67.2 24.5 60.5C25.8 57.2 34.8 54.8 45.5 54.2Z" />
-      </symbol>
-    </svg>
-
     <!-- =========================================================
          HIGH-OCTANE CYBER INTRO OVERLAY
          ========================================================= -->
     <div id="introOverlay" aria-label="Sweep AI Interactive Intro">
       <canvas id="introCanvas"></canvas>
       <div class="intro-container">
-        <!-- Floating Logo with Aura -->
-        <div class="intro-logo-stage">
-          <div class="intro-logo-glow"></div>
-          <div class="intro-logo-box">
-            <svg class="logo" width="104" height="104"><use href="#sweep-logo" /></svg>
-          </div>
-        </div>
-
+        <div class="intro-badge">Year 7 AI Initiative</div>
         <h1 class="intro-title">Sweep <span>AI</span></h1>
         <p class="intro-sub">
           Cleaning corrupted tables, parsing ugly databases, and generating reports.
         </p>
-
         <!-- Parameter Scale Upgrade Display -->
         <div class="intro-param-deck">
           <div class="intro-laser-sweep"></div>
@@ -727,12 +681,10 @@
             <small style="margin-top:4px;">Reasoning Core</small>
           </div>
         </div>
-
         <div class="intro-console">
           <span class="console-dot"></span>
           <span id="introTerminalText">> Initializing Sweep.1 preview weights...</span>
         </div>
-
         <div class="intro-actions">
           <button class="btn btn-sweep-enter" id="enterSiteBtn" type="button">
             Launch Sweep AI ↓
@@ -746,8 +698,8 @@
     <header class="site-header" id="top">
       <div class="wrap header-inner">
         <a class="brand" href="#top" aria-label="Sweep AI, back to top">
-          <svg class="logo" width="38" height="38"><use href="#sweep-logo" /></svg>
           Sweep AI
+          <span class="brand-tag">306M ➔ 9B</span>
         </a>
         <nav class="main-nav" aria-label="Main">
           <a href="#what">What it does</a>
@@ -804,7 +756,6 @@
               <a class="btn btn-plain" href="#models">See model specs</a>
             </div>
           </div>
-
           <!-- Spreadsheet Sweep Animation -->
           <figure class="demo" aria-label="Animation of a messy spreadsheet being cleaned up by a broom">
             <div class="sheet" id="sheet">
@@ -877,7 +828,6 @@
           <p style="color:var(--soft); max-width:32em; margin-top:10px;">
             Test our prototype model logic right in your browser. Upload your own CSV or load our deliberately broken sample file.
           </p>
-
           <div class="preview-card">
             <div class="preview-header">
               <div>
@@ -888,7 +838,6 @@
                 Load sample broken CSV
               </button>
             </div>
-
             <div class="preview-controls">
               <label class="file-dropzone" for="csv-file-input">
                 <span class="mono" id="file-label-text">Select or drop a CSV file here...</span>
@@ -899,7 +848,6 @@
                 Sweep & Analyse ⚡
               </button>
             </div>
-
             <div style="margin-top: 14px;">
               <input
                 type="text"
@@ -908,7 +856,6 @@
                 placeholder="Ask anything about your data (or leave blank for full executive summary)..."
               />
             </div>
-
             <div id="sweep-stats" class="preview-stats-bar"></div>
             <div id="sweep-output" class="preview-output-box"></div>
           </div>
@@ -922,7 +869,6 @@
           <h2>Four models, from small to big.</h2>
           <div class="ledger">
             <div class="ledger-head mono"><span>Name</span><span>What it's for</span><span>Runs on</span><span>Aiming for</span></div>
-
             <!-- Sweep.1: 306M -->
             <article class="model now">
               <div>
@@ -933,7 +879,6 @@
               <span class="where">Preview / Web</span>
               <span class="when">Jan 2027 <span class="pill">Building now</span></span>
             </article>
-
             <!-- February Upgrade Callout -->
             <article class="model feb-upgrade">
               <div>
@@ -944,21 +889,18 @@
               <span class="where">Cloud + Desktop</span>
               <span class="when" style="color:#38bdf8;">Feb 2027 <span class="pill pill-blue">Planned Scale-up</span></span>
             </article>
-
             <article class="model">
               <h3>Sweep Lite</h3>
               <p>Smaller and quicker. Good for simple questions and short summaries on constrained machines.</p>
               <span class="where">Lightweight</span>
               <span class="when">Mar 2027</span>
             </article>
-
             <article class="model">
               <h3>Sweep Latest</h3>
               <p>A stronger model for deeper analysis and longer reports across multi-table databases.</p>
               <span class="where">Your computer (desktop SaaS)</span>
               <span class="when">Late Jun 2027</span>
             </article>
-
             <article class="model">
               <h3>Sweep Ultra</h3>
               <p>The long-term goal. The best reasoning results we can reach with full local safety.</p>
@@ -1051,7 +993,6 @@
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <a class="brand" href="#top" aria-label="Sweep AI, back to top">
-          <svg class="logo" width="30" height="30"><use href="#sweep-logo" /></svg>
           Sweep AI
         </a>
         <p class="mono">© 2026–2027 Sweep AI. A Year 7 school project, not a company.</p>
@@ -1063,7 +1004,6 @@
     <div class="modal" id="authModal" hidden aria-hidden="true">
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
         <button class="modal-close" type="button" id="closeModal" aria-label="Close">×</button>
-        <svg class="logo" width="44" height="44"><use href="#sweep-logo" /></svg>
         <h2 id="authTitle">Welcome back.</h2>
         <p class="modal-intro" id="authIntro">Log in to your demo account.</p>
         <div class="auth-tabs">
@@ -1097,7 +1037,6 @@
         var canvas = document.getElementById("introCanvas");
         var ctx = canvas.getContext("2d");
         var termText = document.getElementById("introTerminalText");
-
         var width, height;
         function resize() {
           width = canvas.width = window.innerWidth;
@@ -1105,12 +1044,11 @@
         }
         window.addEventListener("resize", resize);
         resize();
-
+        
         // Messy and clean data particle matrix
         var particles = [];
         var dirtyWords = ["#ERR!", "DIV/0", "N/A", "NaN", "null", "dup_row", "5,1o0", "corrupt_data", "$$$", "misc2", "MISSING"];
         var cleanWords = ["306M", "9B_FEBRUARY", "SWEEP.1", "TIDY", "CLEAN", "VALID", "100%", "PARSED"];
-
         for (var i = 0; i < 48; i++) {
           particles.push({
             x: Math.random() * width,
@@ -1123,18 +1061,15 @@
             opacity: Math.random() * 0.7 + 0.2
           });
         }
-
         var laserX = 0;
         var laserDir = 1;
-
         function animateCanvas() {
           if (overlay.classList.contains("hide")) return;
           ctx.clearRect(0, 0, width, height);
-
           laserX += 4 * laserDir;
           if (laserX > width) laserDir = -1;
           if (laserX < 0) laserDir = 1;
-
+          
           // Draw vertical laser wave
           var grad = ctx.createLinearGradient(laserX - 40, 0, laserX + 40, 0);
           grad.addColorStop(0, "rgba(178, 255, 0, 0)");
@@ -1142,35 +1077,32 @@
           grad.addColorStop(1, "rgba(178, 255, 0, 0)");
           ctx.fillStyle = grad;
           ctx.fillRect(laserX - 40, 0, 80, height);
-
+          
           // Draw particles
           for (var p = 0; p < particles.length; p++) {
             var pt = particles[p];
             pt.x += pt.vx;
             pt.y += pt.vy;
-
             if (pt.x < -40) pt.x = width + 40;
             if (pt.x > width + 40) pt.x = -40;
             if (pt.y < -40) pt.y = height + 40;
             if (pt.y > height + 40) pt.y = -40;
-
+            
             // When laser sweeps over particle, transform into clean data
             if (Math.abs(pt.x - laserX) < 15 && !pt.clean) {
               pt.clean = true;
               pt.text = cleanWords[Math.floor(Math.random() * cleanWords.length)];
             }
-
             ctx.font = pt.size + "px 'IBM Plex Mono', monospace";
             ctx.fillStyle = pt.clean
               ? "rgba(178, 255, 0, " + pt.opacity + ")"
               : "rgba(200, 68, 43, " + (pt.opacity * 0.75) + ")";
             ctx.fillText(pt.text, pt.x, pt.y);
           }
-
           requestAnimationFrame(animateCanvas);
         }
         animateCanvas();
-
+        
         // Terminal text ticker
         var logMessages = [
           "> Initializing Sweep.1 preview weights...",
@@ -1183,20 +1115,17 @@
           msgIdx = (msgIdx + 1) % logMessages.length;
           if (termText) termText.textContent = logMessages[msgIdx];
         }, 1800);
-
         function closeIntro() {
           overlay.classList.add("hide");
           document.body.classList.remove("intro-active");
         }
-
         enterBtn.addEventListener("click", closeIntro);
         skipBtn.addEventListener("click", closeIntro);
-
+        
         // Auto close after 7 seconds if left unattended
         var autoTimer = setTimeout(function () {
           if (!overlay.classList.contains("hide")) closeIntro();
         }, 7000);
-
         [enterBtn, skipBtn].forEach(function (btn) {
           btn.addEventListener("click", function () { clearTimeout(autoTimer); });
         });
@@ -1216,16 +1145,13 @@
         var keep = rows.filter(function (r) { return r.classList.contains("keep"); });
         var timers = [];
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
         function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
         function clearAllTimers() { timers.forEach(clearTimeout); timers = []; }
-
         function finalState() {
           bad.forEach(function (r) { r.classList.add("swept", "gone"); });
           keep.forEach(function (r) { r.classList.add("tidy"); });
           report.classList.add("show");
         }
-
         function reset() {
           sheet.classList.add("no-anim");
           rows.forEach(function (r) { r.classList.remove("swept", "gone", "tidy"); });
@@ -1234,11 +1160,9 @@
           void sheet.offsetWidth;
           sheet.classList.remove("no-anim");
         }
-
         function placeBroom(row) {
           broom.style.top = row.offsetTop + (row.offsetHeight - 32) / 2 + "px";
         }
-
         function run() {
           clearAllTimers();
           reset();
@@ -1263,13 +1187,11 @@
           later(function () { report.classList.add("show"); }, t + 1100);
           later(run, t + 8000);
         }
-
         if (reduce) {
           finalState();
         } else {
           run();
         }
-
         if (resweepBtn) {
           resweepBtn.addEventListener("click", function () {
             run();
@@ -1288,10 +1210,8 @@
         var questionInput = document.getElementById("sweep-question");
         var statsBox = document.getElementById("sweep-stats");
         var outputBox = document.getElementById("sweep-output");
-
         var loadedCSV = "";
         var activeFileName = "";
-
         var sampleCSV = [
           "Region,Month,Sales,Units,Status",
           "North,Jan,12500,420,Normal",
@@ -1303,19 +1223,16 @@
           "East,Mar,21000,740,Normal",
           "South,Mar,19800,680,Normal"
         ].join("\n");
-
         function setCSV(name, text) {
           activeFileName = name;
           loadedCSV = text;
           fileLabel.textContent = "Loaded: " + name;
         }
-
         sampleBtn.addEventListener("click", function () {
           setCSV("q1_sample_messy_data.csv", sampleCSV);
           statsBox.style.display = "none";
           outputBox.style.display = "none";
         });
-
         fileInput.addEventListener("change", function (e) {
           var file = e.target.files[0];
           if (!file) return;
@@ -1325,7 +1242,6 @@
           };
           reader.readAsText(file);
         });
-
         function typeWriter(element, text, speed) {
           element.innerHTML = "";
           element.classList.add("typing-cursor");
@@ -1341,21 +1257,17 @@
           }
           tick();
         }
-
         analyzeBtn.addEventListener("click", function () {
           var csv = loadedCSV || sampleCSV;
           if (!loadedCSV) setCSV("sample_data.csv", sampleCSV);
-
           analyzeBtn.disabled = true;
           analyzeBtn.textContent = "Sweeping data...";
-
           setTimeout(function () {
             var lines = csv.trim().split("\n");
             var totalRows = lines.length - 1;
             var duplicates = 0;
             var missingValues = 0;
             var seen = new Set();
-
             for (var i = 1; i < lines.length; i++) {
               var line = lines[i].trim();
               if (!line) continue;
@@ -1365,17 +1277,14 @@
                 missingValues++;
               }
             }
-
             statsBox.style.display = "flex";
             statsBox.innerHTML =
               '<span class="stat-pill">📊 Rows: ' + totalRows + "</span>" +
               '<span class="stat-pill">🧹 Duplicates Dropped: ' + duplicates + "</span>" +
               '<span class="stat-pill">⚠️ Corrupt Values Swept: ' + missingValues + "</span>" +
               '<span class="stat-pill">🧠 Engine: Sweep.1 (306M)</span>';
-
             var userQuestion = questionInput.value.trim();
             var reportText = "";
-
             if (userQuestion) {
               reportText = "Answering query: \"" + userQuestion + "\"\n\n" +
                 "Sweep.1 scanned " + totalRows + " rows and dropped " + duplicates + " exact duplicates. " +
@@ -1388,10 +1297,8 @@
                 "• Anomaly Alert: South's January record had missing sales figures and was isolated.\n\n" +
                 "Note: Generated using the 306M Preview Model. Next month's 9B model will add full variance decomposition.";
             }
-
             outputBox.style.display = "block";
             typeWriter(outputBox, reportText, 14);
-
             analyzeBtn.disabled = false;
             analyzeBtn.textContent = "Sweep & Analyse ⚡";
           }, 800);
@@ -1405,16 +1312,13 @@
       var SESSION_KEY = "sweep_ai_session";
       function $(s) { return document.querySelector(s); }
       function $$(s) { return document.querySelectorAll(s); }
-
       function readJSON(key, fallback) {
         try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; }
         catch (e) { return fallback; }
       }
       var currentUser = readJSON(SESSION_KEY, null);
-
       function getUsers() { return readJSON(USERS_KEY, []); }
       function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
-
       async function hashPassword(password) {
         if (window.crypto && crypto.subtle) {
           var data = new TextEncoder().encode(password);
@@ -1423,12 +1327,10 @@
         }
         return btoa(unescape(encodeURIComponent(password)));
       }
-
       function makeId() {
         if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
         return "user-" + Date.now() + "-" + Math.random().toString(16).slice(2);
       }
-
       function openModal() {
         var modal = $("#authModal");
         modal.hidden = false;
@@ -1439,14 +1341,12 @@
           first.focus();
         }, 40);
       }
-
       function closeModal() {
         var modal = $("#authModal");
         modal.hidden = true;
         modal.setAttribute("aria-hidden", "true");
         document.body.classList.remove("modal-open");
       }
-
       function setAuthMode(mode, message) {
         var login = mode === "login";
         $("#loginForm").hidden = !login;
@@ -1457,38 +1357,32 @@
         $("#authIntro").textContent = login ? "Log in to your demo account." : "It takes ten seconds and nothing leaves your browser.";
         $("#authMessage").textContent = message || "";
       }
-
       function updateAuthButtons() {
         var first = currentUser ? currentUser.name.split(" ")[0] : "";
         $("#loginButton").textContent = currentUser ? "Hi, " + first : "Log in";
         $("#signupButton").textContent = currentUser ? "Log out" : "Sign up";
         $("#mobileSignupButton").textContent = currentUser ? "Log out" : "Sign up";
       }
-
       function setSession(user) {
         currentUser = { id: user.id, name: user.name, email: user.email };
         localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
         updateAuthButtons();
       }
-
       function logOut() {
         currentUser = null;
         localStorage.removeItem(SESSION_KEY);
         updateAuthButtons();
       }
-
       function openSignup() {
         if (currentUser) { logOut(); return; }
         setAuthMode("signup");
         openModal();
       }
-
       $("#loginButton").addEventListener("click", function () {
         if (currentUser) { $("#about").scrollIntoView({ behavior: "smooth" }); return; }
         setAuthMode("login");
         openModal();
       });
-
       ["#signupButton", "#mobileSignupButton", "#aboutSignupButton", "#joinSignupButton"].forEach(function (sel) {
         var el = $(sel);
         if (el) {
@@ -1499,12 +1393,10 @@
           });
         }
       });
-
       $("#loginTab").addEventListener("click", function () { setAuthMode("login"); });
       $("#signupTab").addEventListener("click", function () { setAuthMode("signup"); });
       $("#closeModal").addEventListener("click", closeModal);
       $("#authModal").addEventListener("click", function (e) { if (e.target === $("#authModal")) closeModal(); });
-
       $("#loginForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         var email = $("#loginEmail").value.trim().toLowerCase();
@@ -1516,7 +1408,6 @@
         $("#loginForm").reset();
         closeModal();
       });
-
       $("#signupForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         var name = $("#signupName").value.trim();
@@ -1532,7 +1423,6 @@
         $("#signupForm").reset();
         closeModal();
       });
-
       // Mobile Nav
       $("#menuButton").addEventListener("click", function () {
         var menu = $("#mobileNav");
@@ -1540,18 +1430,15 @@
         menu.hidden = open;
         $("#menuButton").setAttribute("aria-expanded", String(!open));
       });
-
       $$(".mobile-nav a").forEach(function (link) {
         link.addEventListener("click", function () {
           $("#mobileNav").hidden = true;
           $("#menuButton").setAttribute("aria-expanded", "false");
         });
       });
-
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && !$("#authModal").hidden) closeModal();
       });
-
       updateAuthButtons();
     </script>
   </body>
