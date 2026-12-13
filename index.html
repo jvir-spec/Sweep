@@ -5,27 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Sweep AI is a project by two Year 7 students: models that read big spreadsheets and databases and write up what's in them. Starting at 306M parameters, expanding to 9B in February."
+      content="Sweep AI is a project by two Year 7 students: models that read big spreadsheets and databases and write up what's in them. Starting at 306M parameters, scaling to 9B in February."
     />
     <title>Sweep AI | Models that read your messy data (306M → 9B)</title>
+    
+    <!-- Exact Vector Favicon matching the App Icon -->
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b8f12a'/%3E%3Cg transform='rotate(40 32 32)'%3E%3Crect x='30.5' y='8' width='3' height='27' rx='1.5'/%3E%3Crect x='25.5' y='34' width='13' height='6' rx='2'/%3E%3Cpath d='M25.5 40h13l4 16h-21z'/%3E%3C/g%3E%3Cpath d='M16 10q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6z'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23b2ff00'/%3E%3Cpath fill='%2314150f' d='M40.5 24.5C40.5 29 43.5 32 48 32C43.5 32 40.5 35 40.5 39.5C40.5 35 37.5 32 33 32C37.5 32 40.5 29 40.5 24.5Z'/%3E%3Cpath fill='%2314150f' d='M27.5 38.5C27.5 43 30.5 46 35 46C30.5 46 27.5 49 27.5 53.5C27.5 49 24.5 46 20 46C24.5 46 27.5 43 27.5 38.5Z'/%3E%3Cpath fill='%2314150f' d='M72.2 24.1L58.1 44.5C57.1 45.9 55.1 46.3 53.7 45.3C52.3 44.3 51.9 42.3 52.9 40.9L67 20.5C68 19.1 70 18.7 71.4 19.7C72.8 20.7 73.2 22.7 72.2 24.1Z'/%3E%3Cpath fill='%2314150f' d='M47.8 49.2C44.5 44.8 55.8 38.2 64.8 44.5C67.5 46.4 67.2 49.8 64.5 52.2C58.8 48.2 53.2 48.2 47.8 49.2Z'/%3E%3Cpath fill='%2314150f' d='M45.5 54.2C51.8 53.2 58.5 53.8 64.2 57.8C66.8 61.5 67.2 67.8 65.5 73.5C61.2 74.8 57.2 71.8 54.8 68.2C51.5 74.2 45.8 77.2 40.2 74.8C37.8 72.2 36.8 67.8 36.2 64.2C30.2 70.8 23.5 67.2 24.5 60.5C25.8 57.2 34.8 54.8 45.5 54.2Z'/%3E%3C/svg%3E"
     />
+    
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
     <style>
       :root {
         --paper: #efece2;
         --paper-dark: #e4e0d3;
         --ink: #14150f;
         --soft: #5d5f52;
-        --lime: #b8f12a;
-        --lime-deep: #9ad414;
+        --lime: #b2ff00;
+        --lime-deep: #96dc00;
         --white: #fbfaf5;
         --red: #c8442b;
         --blue: #2563eb;
@@ -57,153 +61,216 @@
       .logo { display: block; flex-shrink: 0; }
 
       /* =========================================================
-         1. INTRO SPLASH OVERLAY ANIMATION
+         EPIC INTRO OVERLAY & DATA SWEEP ANIMATION
          ========================================================= */
       #introOverlay {
         position: fixed;
         inset: 0;
         z-index: 100;
-        background: var(--ink);
+        background: #0d0e0a;
         color: var(--paper);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         padding: 24px;
-        transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+        transition: transform 0.9s cubic-bezier(0.8, 0, 0.1, 1), opacity 0.8s ease;
       }
       #introOverlay.hide {
-        transform: translateY(-100%);
+        transform: translateY(-110%) scale(0.96);
+        opacity: 0;
         pointer-events: none;
       }
-      .intro-grid-bg {
+      #introCanvas {
         position: absolute;
         inset: 0;
-        background-image:
-          linear-gradient(rgba(184, 241, 42, 0.08) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(184, 241, 42, 0.08) 1px, transparent 1px);
-        background-size: 40px 40px;
+        width: 100%;
+        height: 100%;
         pointer-events: none;
+        opacity: 0.65;
       }
       .intro-container {
         position: relative;
         z-index: 2;
-        max-width: 640px;
+        max-width: 680px;
         width: 100%;
         text-align: center;
       }
-      .intro-icon-wrap {
-        width: 80px;
-        height: 80px;
-        margin: 0 auto 20px;
+      
+      /* Glowing Hologram Logo with Sparks */
+      .intro-logo-stage {
         position: relative;
-        animation: floatLogo 2.4s ease-in-out infinite alternate;
+        display: inline-block;
+        margin-bottom: 24px;
       }
-      @keyframes floatLogo {
-        from { transform: translateY(0px) rotate(0deg); }
-        to { transform: translateY(-8px) rotate(-4deg); }
+      .intro-logo-glow {
+        position: absolute;
+        inset: -20px;
+        background: radial-gradient(circle, rgba(178, 255, 0, 0.45) 0%, rgba(178, 255, 0, 0) 70%);
+        border-radius: 50%;
+        animation: pulseGlow 2.5s ease-in-out infinite alternate;
+        filter: blur(12px);
       }
+      @keyframes pulseGlow {
+        0% { transform: scale(0.85); opacity: 0.4; }
+        100% { transform: scale(1.25); opacity: 0.9; }
+      }
+      .intro-logo-box {
+        position: relative;
+        width: 104px;
+        height: 104px;
+        margin: 0 auto;
+        transform-style: preserve-3d;
+        animation: floatHero 3s ease-in-out infinite alternate;
+      }
+      @keyframes floatHero {
+        0% { transform: translateY(0px) rotate(-2deg); }
+        100% { transform: translateY(-12px) rotate(4deg); }
+      }
+      .intro-logo-box svg {
+        filter: drop-shadow(0 14px 28px rgba(178, 255, 0, 0.35));
+      }
+
       .intro-title {
-        font-size: clamp(2.4rem, 6vw, 4.2rem);
+        font-size: clamp(2.6rem, 7vw, 4.4rem);
         font-weight: 800;
-        line-height: 1;
-        letter-spacing: -0.04em;
-        margin-bottom: 12px;
+        line-height: 0.95;
+        letter-spacing: -0.045em;
+        margin-bottom: 14px;
         color: var(--white);
       }
       .intro-title span {
         color: var(--lime);
+        text-shadow: 0 0 25px rgba(178, 255, 0, 0.6);
       }
       .intro-sub {
-        font-size: 1.1rem;
-        color: rgba(239, 236, 226, 0.75);
-        margin-bottom: 28px;
-      }
-      .intro-param-card {
-        background: rgba(251, 250, 245, 0.05);
-        border: 2px solid rgba(184, 241, 42, 0.4);
-        border-radius: 12px;
-        padding: 20px;
+        font-size: 1.15rem;
+        color: rgba(239, 236, 226, 0.8);
         margin-bottom: 30px;
+        max-width: 32em;
+        margin-inline: auto;
+      }
+
+      /* Cyber Parameter Upgrade Card */
+      .intro-param-deck {
+        background: rgba(20, 21, 15, 0.85);
+        border: 2px solid var(--lime);
+        border-radius: 14px;
+        padding: 24px 20px;
+        margin-bottom: 28px;
+        box-shadow: 0 0 35px rgba(178, 255, 0, 0.18), inset 0 0 15px rgba(178, 255, 0, 0.08);
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
         gap: 16px;
-        box-shadow: 0 0 25px rgba(184, 241, 42, 0.12);
         position: relative;
         overflow: hidden;
+        backdrop-filter: blur(8px);
       }
-      .intro-param-box {
-        text-align: center;
+      .intro-laser-sweep {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--lime);
+        box-shadow: 0 0 18px 4px var(--lime);
+        animation: scanLaser 2.4s ease-in-out infinite alternate;
       }
-      .intro-param-box small {
+      @keyframes scanLaser {
+        0% { left: 0%; opacity: 0.2; }
+        50% { opacity: 1; }
+        100% { left: 100%; opacity: 0.2; }
+      }
+      .param-col small {
         display: block;
         font-family: var(--mono);
-        font-size: 0.75rem;
-        color: rgba(239, 236, 226, 0.6);
+        font-size: 0.72rem;
+        color: rgba(239, 236, 226, 0.65);
         text-transform: uppercase;
+        font-weight: 600;
         margin-bottom: 4px;
       }
-      .intro-param-box .val {
-        font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+      .param-col .num {
+        font-size: clamp(2rem, 5.2vw, 3rem);
         font-weight: 800;
-        letter-spacing: -0.03em;
+        letter-spacing: -0.04em;
         line-height: 1;
       }
-      .val-current { color: var(--lime); }
-      .val-next {
+      .num-306 { color: var(--lime); }
+      .num-9b {
         color: #38bdf8;
-        animation: pulseNext 1.8s infinite alternate;
+        text-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+        animation: spark9B 1.8s infinite alternate;
       }
-      @keyframes pulseNext {
-        0% { text-shadow: 0 0 4px rgba(56, 189, 248, 0.2); }
-        100% { text-shadow: 0 0 16px rgba(56, 189, 248, 0.8); }
+      @keyframes spark9B {
+        from { transform: scale(1); }
+        to { transform: scale(1.04); }
       }
-      .intro-arrow {
-        font-size: 1.8rem;
-        color: rgba(239, 236, 226, 0.5);
-        animation: arrowShift 1.2s infinite alternate;
+      .param-arrow {
+        font-size: 2rem;
+        color: var(--lime);
+        animation: arrowBounce 1s infinite alternate;
       }
-      @keyframes arrowShift {
+      @keyframes arrowBounce {
         from { transform: translateX(-4px); }
-        to { transform: translateX(4px); }
+        to { transform: translateX(6px); }
       }
-      .intro-broom-sweeper {
-        position: absolute;
-        height: 3px;
-        bottom: 0;
-        left: 0;
+
+      /* Live Cyber Console Output */
+      .intro-console {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--lime);
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(178, 255, 0, 0.3);
+        border-radius: 8px;
+        padding: 8px 14px;
+        margin-bottom: 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .console-dot {
+        width: 8px;
+        height: 8px;
         background: var(--lime);
-        box-shadow: 0 0 12px var(--lime);
-        animation: sweepProgress 3.4s linear forwards;
+        border-radius: 50%;
+        animation: blinkDot 0.8s infinite;
       }
-      @keyframes sweepProgress {
-        0% { width: 0%; }
-        100% { width: 100%; }
-      }
+      @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
       .intro-actions {
         display: flex;
         justify-content: center;
-        gap: 12px;
+        align-items: center;
+        gap: 14px;
       }
-      .skip-btn {
+      .btn-sweep-enter {
+        background: var(--lime);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+        padding: 12px 28px;
+        border-radius: 12px;
+        font-weight: 800;
+        font-size: 1.05rem;
+        box-shadow: 0 0 25px rgba(178, 255, 0, 0.5);
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .btn-sweep-enter:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 0 35px rgba(178, 255, 0, 0.8);
+      }
+      .btn-skip {
         background: transparent;
-        color: rgba(239, 236, 226, 0.8);
-        border: 1.5px solid rgba(239, 236, 226, 0.4);
-        padding: 10px 20px;
-        border-radius: 8px;
-        font-size: 0.9rem;
+        color: rgba(239, 236, 226, 0.7);
+        border: 1px solid rgba(239, 236, 226, 0.3);
+        padding: 12px 18px;
+        border-radius: 12px;
         font-weight: 600;
-        transition: 0.2s;
       }
-      .skip-btn:hover {
-        border-color: var(--lime);
-        color: var(--lime);
-      }
+      .btn-skip:hover { color: var(--lime); border-color: var(--lime); }
 
-      /* =========================================================
-         2. LIVE PARAMETER MARQUEE TICKER
-         ========================================================= */
+      /* ---------- Live Parameter Marquee Ticker ---------- */
       .ticker-wrap {
         background: var(--ink);
         color: var(--paper);
@@ -214,9 +281,9 @@
       }
       .ticker-move {
         display: inline-flex;
-        gap: 2rem;
+        gap: 2.5rem;
         padding-block: 8px;
-        animation: ticker 26s linear infinite;
+        animation: ticker 28s linear infinite;
       }
       .ticker-move:hover { animation-play-state: paused; }
       @keyframes ticker {
@@ -230,9 +297,7 @@
         font-family: var(--mono);
         font-size: 0.82rem;
       }
-      .ticker-item b {
-        color: var(--lime);
-      }
+      .ticker-item b { color: var(--lime); }
       .ticker-dot {
         width: 6px;
         height: 6px;
@@ -292,18 +357,18 @@
       .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; padding-block: 84px 92px; }
       .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; align-items: center; }
       .tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1.5px solid var(--ink); border-radius: 100px; background: var(--white); box-shadow: 2px 2px 0 var(--ink); }
-      .tag-pulse { width: 8px; height: 8px; background: var(--lime-deep); border-radius: 50%; box-shadow: 0 0 0 0 rgba(184, 241, 42, 0.7); animation: tagGlow 1.8s infinite; }
+      .tag-pulse { width: 8px; height: 8px; background: var(--lime-deep); border-radius: 50%; box-shadow: 0 0 0 0 rgba(178, 255, 0, 0.7); animation: tagGlow 1.8s infinite; }
       @keyframes tagGlow {
-        0% { box-shadow: 0 0 0 0 rgba(184, 241, 42, 0.7); }
-        70% { box-shadow: 0 0 0 8px rgba(184, 241, 42, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(184, 241, 42, 0); }
+        0% { box-shadow: 0 0 0 0 rgba(178, 255, 0, 0.7); }
+        70% { box-shadow: 0 0 0 8px rgba(178, 255, 0, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(178, 255, 0, 0); }
       }
       h1 { font-size: clamp(2.9rem, 6.2vw, 5.4rem); line-height: 0.96; font-weight: 800; letter-spacing: -0.045em; text-wrap: balance; }
-      .mark { background: linear-gradient(transparent 58%, var(--lime) 58% 92%, transparent 92%); padding: 0 4px; margin: 0 -4px; transition: background-size 0.3s; }
+      .mark { background: linear-gradient(transparent 58%, var(--lime) 58% 92%, transparent 92%); padding: 0 4px; margin: 0 -4px; }
       .lede { max-width: 33em; margin-top: 26px; font-size: 1.15rem; color: #34362b; }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 
-      /* Spreadsheet Demo with Interactive Resweep Button */
+      /* Spreadsheet Broom Animation */
       .demo { position: relative; padding-left: 38px; }
       .sheet { position: relative; background: var(--white); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 8px 8px 0 var(--ink); transition: transform 0.2s; }
       .sheet:hover { transform: translateY(-2px); box-shadow: 10px 10px 0 var(--ink); }
@@ -311,7 +376,7 @@
       .sheet-bar-left { display: flex; align-items: center; gap: 8px; }
       .sheet-bar i { width: 10px; height: 10px; border: 1.5px solid var(--ink); border-radius: 50%; }
       .sheet-bar .mono { margin-left: 6px; font-size: 0.7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .resweep-btn { background: var(--white); border: 1.5px solid var(--ink); border-radius: 6px; padding: 2px 8px; font-size: 0.68rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+      .resweep-btn { background: var(--white); border: 1.5px solid var(--ink); border-radius: 6px; padding: 2px 8px; font-size: 0.68rem; font-weight: 600; }
       .resweep-btn:hover { background: var(--lime); }
       .sheet-body { position: relative; padding: 8px 0; min-height: 250px; }
       .row {
@@ -350,15 +415,13 @@
         padding: 30px 14px; border-bottom: 2px solid var(--ink);
         transition: background 0.2s, transform 0.2s;
       }
-      .job:hover { background: rgba(184, 241, 42, 0.22); transform: translateX(6px); }
+      .job:hover { background: rgba(178, 255, 0, 0.22); transform: translateX(6px); }
       .job-num { font-family: var(--mono); color: var(--soft); font-weight: 700; font-size: 1.1rem; }
       .job h3 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
       .job p { max-width: 36em; color: #34362b; }
       .jobs-end { margin-top: 28px; max-width: 34em; font-size: 1.15rem; font-weight: 500; }
 
-      /* =========================================================
-         3. LIVE PREVIEW / CSV WORKBENCH (Neo-brutalist Styled)
-         ========================================================= */
+      /* ---------- Live CSV Cleaner Preview ---------- */
       .preview-section {
         background: var(--paper-dark);
         border-block: 2px solid var(--ink);
@@ -421,7 +484,6 @@
         background: var(--paper);
         font-size: 1rem;
         outline: none;
-        transition: box-shadow 0.15s;
       }
       .query-input:focus {
         box-shadow: 0 0 0 3px var(--lime);
@@ -460,7 +522,6 @@
         font-size: 1.05rem;
         line-height: 1.6;
         white-space: pre-wrap;
-        position: relative;
       }
       .typing-cursor::after {
         content: "▋";
@@ -492,7 +553,7 @@
       .model.now {
         background: var(--lime); color: var(--ink);
         border-radius: 12px; border-top-color: transparent;
-        box-shadow: 0 0 30px rgba(184, 241, 42, 0.2);
+        box-shadow: 0 0 30px rgba(178, 255, 0, 0.2);
       }
       .model.now p, .model.now .where { color: #2a2c1f; }
       .model.feb-upgrade {
@@ -512,23 +573,16 @@
       .roadmap-top p { max-width: 24em; color: var(--soft); }
       .year { position: relative; margin-top: 70px; }
       .year-line { position: relative; height: 22px; border: 2px solid var(--ink); border-radius: 100px; background: var(--white); }
-      .year-line::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 22%; border-radius: 100px; background: var(--lime); transition: width 1s; }
-      .stop { position: absolute; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 2px solid var(--ink); border-radius: 50%; background: var(--white); font-family: var(--mono); font-weight: 500; font-size: 0.85rem; transition: transform 0.2s; }
-      .stop:hover { transform: scale(1.15); }
-      .stop.next { background: var(--lime); box-shadow: 0 0 0 5px rgba(184, 241, 42, 0.45); animation: stopPulse 2s infinite; }
-      @keyframes stopPulse {
-        0% { box-shadow: 0 0 0 2px rgba(184, 241, 42, 0.8); }
-        70% { box-shadow: 0 0 0 12px rgba(184, 241, 42, 0); }
-        100% { box-shadow: 0 0 0 2px rgba(184, 241, 42, 0); }
-      }
+      .year-line::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 22%; border-radius: 100px; background: var(--lime); }
+      .stop { position: absolute; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 2px solid var(--ink); border-radius: 50%; background: var(--white); font-family: var(--mono); font-weight: 500; font-size: 0.85rem; }
+      .stop.next { background: var(--lime); box-shadow: 0 0 0 5px rgba(178, 255, 0, 0.45); }
       .stop.blue-stop { background: #38bdf8; border-color: var(--ink); }
       .months { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: 22px; color: var(--soft); text-align: center; font-size: 0.68rem; }
       .months span:first-child { text-align: left; padding-left: 4px; }
       .year-title { position: absolute; top: -34px; left: 0; color: var(--soft); }
       .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; border-top: 2px solid var(--ink); }
-      .step { padding: 26px 24px 8px 0; transition: background 0.2s; }
+      .step { padding: 26px 24px 8px 0; }
       .step + .step { padding-left: 24px; border-left: 2px solid var(--ink); }
-      .step:hover { background: rgba(184, 241, 42, 0.12); }
       .step-date { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
       .step-date b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 500; font-size: 0.72rem; }
       .step.next .step-date b { background: var(--lime); color: var(--ink); border: 2px solid var(--ink); }
@@ -544,7 +598,7 @@
       .about-text .fine { margin-top: 28px; padding: 16px 18px; border: 2px dashed var(--ink); border-radius: 10px; font-size: 0.95rem; background: rgba(251, 250, 245, 0.4); }
       .about-text .btn { margin-top: 10px; }
 
-      /* ---------- End Section ---------- */
+      /* ---------- End ---------- */
       .end { padding-block: 100px 90px; }
       .end h2 { max-width: 14em; }
       .end-row { display: flex; align-items: end; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
@@ -620,54 +674,73 @@
   <body class="intro-active">
 
     <!-- =========================================================
-         ENTRY SPLASH SCREEN ANIMATION
+         EXACT SVG LOGO SYMBOL (Matching Image)
          ========================================================= -->
-    <div id="introOverlay" aria-label="Sweep AI Loading Animation">
-      <div class="intro-grid-bg"></div>
-      <div class="intro-container">
-        <div class="intro-icon-wrap">
-          <svg class="logo" width="80" height="80"><use href="#sweep-logo" /></svg>
-        </div>
-        <h1 class="intro-title">Sweep <span>AI</span></h1>
-        <p class="intro-sub">Tidying your messy spreadsheets with dedicated language models.</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="sweep-logo" viewBox="0 0 100 100">
+        <!-- Rounded Squircle Neon Lime Base -->
+        <rect width="100" height="100" rx="26" fill="#b2ff00" />
+        <!-- Top Sparkle Star -->
+        <path fill="#14150f" d="M40.5 24.5C40.5 29 43.5 32 48 32C43.5 32 40.5 35 40.5 39.5C40.5 35 37.5 32 33 32C37.5 32 40.5 29 40.5 24.5Z" />
+        <!-- Left Sparkle Star -->
+        <path fill="#14150f" d="M27.5 38.5C27.5 43 30.5 46 35 46C30.5 46 27.5 49 27.5 53.5C27.5 49 24.5 46 20 46C24.5 46 27.5 43 27.5 38.5Z" />
+        <!-- Broom Handle -->
+        <path fill="#14150f" d="M72.2 24.1L58.1 44.5C57.1 45.9 55.1 46.3 53.7 45.3C52.3 44.3 51.9 42.3 52.9 40.9L67 20.5C68 19.1 70 18.7 71.4 19.7C72.8 20.7 73.2 22.7 72.2 24.1Z" />
+        <!-- Broom Collar Cap -->
+        <path fill="#14150f" d="M47.8 49.2C44.5 44.8 55.8 38.2 64.8 44.5C67.5 46.4 67.2 49.8 64.5 52.2C58.8 48.2 53.2 48.2 47.8 49.2Z" />
+        <!-- Curved Sweeping Bristles (3 Tooth Flare) -->
+        <path fill="#14150f" d="M45.5 54.2C51.8 53.2 58.5 53.8 64.2 57.8C66.8 61.5 67.2 67.8 65.5 73.5C61.2 74.8 57.2 71.8 54.8 68.2C51.5 74.2 45.8 77.2 40.2 74.8C37.8 72.2 36.8 67.8 36.2 64.2C30.2 70.8 23.5 67.2 24.5 60.5C25.8 57.2 34.8 54.8 45.5 54.2Z" />
+      </symbol>
+    </svg>
 
-        <!-- Dynamic Parameter Growth Box -->
-        <div class="intro-param-card">
-          <div class="intro-broom-sweeper"></div>
-          <div class="intro-param-box">
-            <small>Initial Model (Jan)</small>
-            <div class="val val-current" id="counter306">306M</div>
+    <!-- =========================================================
+         HIGH-OCTANE CYBER INTRO OVERLAY
+         ========================================================= -->
+    <div id="introOverlay" aria-label="Sweep AI Interactive Intro">
+      <canvas id="introCanvas"></canvas>
+      <div class="intro-container">
+        <!-- Floating Logo with Aura -->
+        <div class="intro-logo-stage">
+          <div class="intro-logo-glow"></div>
+          <div class="intro-logo-box">
+            <svg class="logo" width="104" height="104"><use href="#sweep-logo" /></svg>
+          </div>
+        </div>
+
+        <h1 class="intro-title">Sweep <span>AI</span></h1>
+        <p class="intro-sub">
+          Cleaning corrupted tables, parsing ugly databases, and generating reports.
+        </p>
+
+        <!-- Parameter Scale Upgrade Display -->
+        <div class="intro-param-deck">
+          <div class="intro-laser-sweep"></div>
+          <div class="param-col">
+            <small>January Model</small>
+            <div class="num num-306" id="counter306">306M</div>
             <small style="margin-top:4px;">Parameters</small>
           </div>
-          <div class="intro-arrow">→</div>
-          <div class="intro-param-box">
+          <div class="param-arrow">⚡</div>
+          <div class="param-col">
             <small>February Scale-up</small>
-            <div class="val val-next" id="counter9B">9B</div>
+            <div class="num num-9b" id="counter9B">9B</div>
             <small style="margin-top:4px;">Reasoning Core</small>
           </div>
         </div>
 
+        <div class="intro-console">
+          <span class="console-dot"></span>
+          <span id="introTerminalText">> Initializing Sweep.1 preview weights...</span>
+        </div>
+
         <div class="intro-actions">
-          <button class="btn btn-lime" id="enterSiteBtn" type="button">Enter Sweep AI ↓</button>
-          <button class="skip-btn" id="skipIntroBtn" type="button">Skip</button>
+          <button class="btn btn-sweep-enter" id="enterSiteBtn" type="button">
+            Launch Sweep AI ↓
+          </button>
+          <button class="btn btn-skip" id="skipIntroBtn" type="button">Skip</button>
         </div>
       </div>
     </div>
-
-    <!-- SVG Logo Symbol -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <symbol id="sweep-logo" viewBox="0 0 64 64">
-        <rect width="64" height="64" rx="16" fill="#b8f12a" />
-        <g transform="rotate(40 32 32)" fill="#14150f">
-          <rect x="30.5" y="8" width="3" height="27" rx="1.5" />
-          <rect x="25.5" y="34" width="13" height="6" rx="2" />
-          <path d="M25.5 40h13l4 16h-21z" />
-          <path d="M29 45v9M32 45v10M35 45v9" stroke="#b8f12a" stroke-width="1.2" stroke-linecap="round" fill="none" />
-        </g>
-        <path fill="#14150f" d="M16 9q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7z" />
-        <path fill="#14150f" d="M28 8q0 3.5 3.5 3.5-3.5 0-3.5 3.5 0-3.5-3.5-3.5 3.5 0 3.5-3.5z" />
-      </symbol>
-    </svg>
 
     <!-- Header -->
     <header class="site-header" id="top">
@@ -705,11 +778,11 @@
     <div class="ticker-wrap" aria-hidden="true">
       <div class="ticker-move">
         <span class="ticker-item"><span class="ticker-dot"></span> <b>SWEEP.1 PREVIEW:</b> 306M PARAMETERS COMING JAN 2027</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> <b>FEBRUARY UPDATE:</b> EXPANDING TO 9B REASONING ENGINE</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> <b>FEBRUARY UPGRADE:</b> EXPANDING TO 9B REASONING ENGINE</span>
         <span class="ticker-item"><span class="ticker-dot"></span> BUILT BY TWO YEAR 7 STUDENTS</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> 100% LOCAL PRIVACY FIRST</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> ZERO-LEAK LOCAL REASONING</span>
         <span class="ticker-item"><span class="ticker-dot"></span> <b>SWEEP.1 PREVIEW:</b> 306M PARAMETERS COMING JAN 2027</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> <b>FEBRUARY UPDATE:</b> EXPANDING TO 9B REASONING ENGINE</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> <b>FEBRUARY UPGRADE:</b> EXPANDING TO 9B REASONING ENGINE</span>
       </div>
     </div>
 
@@ -724,7 +797,7 @@
             </div>
             <h1>Sweep goes through your <span class="mark">messy data</span> so you don't have to.</h1>
             <p class="lede">
-              We're making specialized AI models starting at <strong>306M parameters</strong> (scaling to <strong>9B parameters in February</strong>) that read big spreadsheets and databases, sweep out broken noise, and write reports in plain English.
+              We're building dedicated models starting at <strong>306M parameters</strong> (scaling to <strong>9B parameters in February</strong>) that read big spreadsheets and databases, sweep away broken rows, and report back clearly.
             </p>
             <div class="hero-actions">
               <a class="btn btn-lime" href="#live-preview">Try the live cleaner ↓</a>
@@ -754,7 +827,7 @@
                   <rect x="0" y="14" width="50" height="4" rx="2" fill="#14150f" />
                   <rect x="50" y="9" width="9" height="14" rx="2" fill="#14150f" />
                   <path d="M59 9L88 3v26L59 23z" fill="#14150f" />
-                  <path d="M64 12L84 8M64 16h22M64 20l20 4" stroke="#b8f12a" stroke-width="1.4" stroke-linecap="round" />
+                  <path d="M64 12L84 8M64 16h22M64 20l20 4" stroke="#b2ff00" stroke-width="1.4" stroke-linecap="round" />
                 </svg>
               </div>
               <div class="report" id="report">
@@ -763,7 +836,7 @@
               </div>
             </div>
             <figcaption class="demo-caption mono">
-              <span>Automated broom run</span>
+              <span>Automatic broom demo</span>
               <span style="color:var(--lime-deep); font-weight:600;">Status: 3 anomalies swept</span>
             </figcaption>
           </figure>
@@ -789,7 +862,7 @@
             <li class="job">
               <span class="job-num">3</span>
               <h3>Report</h3>
-              <p>Write it up so someone who never opened the data can still follow it. Clear tables, highlights, and zero jargon.</p>
+              <p>Write it up so someone who never opened the data can still follow it. Clean structured reports with zero fluff.</p>
             </li>
           </ol>
           <p class="jobs-end">Each new model should do all three better than the last one. That's the whole plan.</p>
@@ -856,7 +929,7 @@
                 <h3>Sweep.1</h3>
                 <span class="pill" style="margin-top:6px; display:inline-block;">306M Params</span>
               </div>
-              <p>The first preview. It looks at data and tells you what it found using a fast 306M parameter architecture.</p>
+              <p>The first preview. It looks at data and tells you what it found using an efficient 306M parameter architecture.</p>
               <span class="where">Preview / Web</span>
               <span class="when">Jan 2027 <span class="pill">Building now</span></span>
             </article>
@@ -1015,12 +1088,101 @@
 
     <script>
       /* =========================================================
-         1. INTRO SPLASH OVERLAY CONTROLLER
+         1. DYNAMIC CYBER INTRO CANVAS & TYPEWRITER SCRIPT
          ========================================================= */
       (function () {
         var overlay = document.getElementById("introOverlay");
         var enterBtn = document.getElementById("enterSiteBtn");
         var skipBtn = document.getElementById("skipIntroBtn");
+        var canvas = document.getElementById("introCanvas");
+        var ctx = canvas.getContext("2d");
+        var termText = document.getElementById("introTerminalText");
+
+        var width, height;
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        // Messy and clean data particle matrix
+        var particles = [];
+        var dirtyWords = ["#ERR!", "DIV/0", "N/A", "NaN", "null", "dup_row", "5,1o0", "corrupt_data", "$$$", "misc2", "MISSING"];
+        var cleanWords = ["306M", "9B_FEBRUARY", "SWEEP.1", "TIDY", "CLEAN", "VALID", "100%", "PARSED"];
+
+        for (var i = 0; i < 48; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: (Math.random() - 0.5) * 1.2,
+            text: dirtyWords[Math.floor(Math.random() * dirtyWords.length)],
+            clean: false,
+            size: Math.floor(Math.random() * 5) + 11,
+            opacity: Math.random() * 0.7 + 0.2
+          });
+        }
+
+        var laserX = 0;
+        var laserDir = 1;
+
+        function animateCanvas() {
+          if (overlay.classList.contains("hide")) return;
+          ctx.clearRect(0, 0, width, height);
+
+          laserX += 4 * laserDir;
+          if (laserX > width) laserDir = -1;
+          if (laserX < 0) laserDir = 1;
+
+          // Draw vertical laser wave
+          var grad = ctx.createLinearGradient(laserX - 40, 0, laserX + 40, 0);
+          grad.addColorStop(0, "rgba(178, 255, 0, 0)");
+          grad.addColorStop(0.5, "rgba(178, 255, 0, 0.15)");
+          grad.addColorStop(1, "rgba(178, 255, 0, 0)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(laserX - 40, 0, 80, height);
+
+          // Draw particles
+          for (var p = 0; p < particles.length; p++) {
+            var pt = particles[p];
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+
+            if (pt.x < -40) pt.x = width + 40;
+            if (pt.x > width + 40) pt.x = -40;
+            if (pt.y < -40) pt.y = height + 40;
+            if (pt.y > height + 40) pt.y = -40;
+
+            // When laser sweeps over particle, transform into clean data
+            if (Math.abs(pt.x - laserX) < 15 && !pt.clean) {
+              pt.clean = true;
+              pt.text = cleanWords[Math.floor(Math.random() * cleanWords.length)];
+            }
+
+            ctx.font = pt.size + "px 'IBM Plex Mono', monospace";
+            ctx.fillStyle = pt.clean
+              ? "rgba(178, 255, 0, " + pt.opacity + ")"
+              : "rgba(200, 68, 43, " + (pt.opacity * 0.75) + ")";
+            ctx.fillText(pt.text, pt.x, pt.y);
+          }
+
+          requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // Terminal text ticker
+        var logMessages = [
+          "> Initializing Sweep.1 preview weights...",
+          "> 306M parameter core active (Jan 2027)...",
+          "> Scaling to 9B parameter engine (Feb 2027)...",
+          "> Ready to sweep corrupt databases."
+        ];
+        var msgIdx = 0;
+        setInterval(function () {
+          msgIdx = (msgIdx + 1) % logMessages.length;
+          if (termText) termText.textContent = logMessages[msgIdx];
+        }, 1800);
 
         function closeIntro() {
           overlay.classList.add("hide");
@@ -1030,15 +1192,13 @@
         enterBtn.addEventListener("click", closeIntro);
         skipBtn.addEventListener("click", closeIntro);
 
-        // Auto close after 5 seconds if not interacted
+        // Auto close after 7 seconds if left unattended
         var autoTimer = setTimeout(function () {
-          if (!overlay.classList.contains("hide")) {
-            closeIntro();
-          }
-        }, 5200);
+          if (!overlay.classList.contains("hide")) closeIntro();
+        }, 7000);
 
-        [enterBtn, skipBtn].forEach(function (b) {
-          b.addEventListener("click", function () { clearTimeout(autoTimer); });
+        [enterBtn, skipBtn].forEach(function (btn) {
+          btn.addEventListener("click", function () { clearTimeout(autoTimer); });
         });
       })();
 
@@ -1135,10 +1295,10 @@
         var sampleCSV = [
           "Region,Month,Sales,Units,Status",
           "North,Jan,12500,420,Normal",
-          "North,Jan,12500,420,Normal",  // duplicate
-          "South,Jan,N/A,110,Warning",     // missing sales
+          "North,Jan,12500,420,Normal",
+          "South,Jan,N/A,110,Warning",
           "West,Feb,18400,610,Normal",
-          ",Feb,9200,,BrokenRow",         // missing region & units
+          ",Feb,9200,,BrokenRow",
           "North,Feb,14200,490,Normal",
           "East,Mar,21000,740,Normal",
           "South,Mar,19800,680,Normal"
@@ -1190,9 +1350,7 @@
           analyzeBtn.textContent = "Sweeping data...";
 
           setTimeout(function () {
-            // Basic parsing heuristics for demo
             var lines = csv.trim().split("\n");
-            var headers = lines[0].split(",");
             var totalRows = lines.length - 1;
             var duplicates = 0;
             var missingValues = 0;
@@ -1208,7 +1366,6 @@
               }
             }
 
-            // Display stats pills
             statsBox.style.display = "flex";
             statsBox.innerHTML =
               '<span class="stat-pill">📊 Rows: ' + totalRows + "</span>" +
@@ -1216,7 +1373,6 @@
               '<span class="stat-pill">⚠️ Corrupt Values Swept: ' + missingValues + "</span>" +
               '<span class="stat-pill">🧠 Engine: Sweep.1 (306M)</span>';
 
-            // Generate contextual summary
             var userQuestion = questionInput.value.trim();
             var reportText = "";
 
@@ -1400,5 +1556,3 @@
     </script>
   </body>
 </html>
-```
-
