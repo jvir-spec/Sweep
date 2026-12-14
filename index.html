@@ -8,7 +8,7 @@
       content="Sweep AI is a project by two Year 7 students: models that read big spreadsheets and databases and write up what's in them. Starting at 306M parameters, scaling to 9B in February."
     />
     <title>Sweep AI | Models that read your messy data (306M → 9B)</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -48,24 +48,19 @@
       a { color: inherit; text-decoration: none; }
       button, input { font: inherit; color: inherit; }
       button { cursor: pointer; }
-      :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+      :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
       .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
       .mono { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.02em; }
-      
+
       /* =========================================================
-         EPIC INTRO OVERLAY & DATA SWEEP ANIMATION
+         SPLASH SCREEN — LASER DATA SWEEP
          ========================================================= */
       #introOverlay {
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        background: #0d0e0a;
-        color: var(--paper);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
+        position: fixed; inset: 0; z-index: 100;
+        background: #0d0e0a; color: var(--paper);
+        display: flex; align-items: center;
+        padding: 24px; text-align: center;
+        overflow-y: auto;
         transition: transform 0.9s cubic-bezier(0.8, 0, 0.1, 1), opacity 0.8s ease;
       }
       #introOverlay.hide {
@@ -74,21 +69,34 @@
         pointer-events: none;
       }
       #introCanvas {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        opacity: 0.65;
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        pointer-events: none; opacity: 0.8;
       }
-      .intro-container {
-        position: relative;
-        z-index: 2;
-        max-width: 680px;
-        width: 100%;
-        text-align: center;
+      .intro-grid {
+        position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          linear-gradient(rgba(178, 255, 0, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(178, 255, 0, 0.06) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 100%);
+        mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 100%);
       }
-      
+      #introOverlay::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(13, 14, 10, 0.85) 100%);
+      }
+      .intro-container { position: relative; z-index: 3; max-width: 660px; width: 100%; margin: auto; }
+      .intro-container > * { animation: riseIn 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+      .intro-container > *:nth-child(1) { animation-delay: 0.1s; }
+      .intro-container > *:nth-child(2) { animation-delay: 0.22s; }
+      .intro-container > *:nth-child(3) { animation-delay: 0.34s; }
+      .intro-container > *:nth-child(4) { animation-delay: 0.46s; }
+      .intro-container > *:nth-child(5) { animation-delay: 0.6s; }
+      .intro-container > *:nth-child(6) { animation-delay: 0.74s; }
+      @keyframes riseIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: none; }
+      }
       .intro-badge {
         display: inline-block;
         font-family: var(--mono);
@@ -100,35 +108,31 @@
         background: var(--lime);
         padding: 6px 14px;
         border-radius: 100px;
-        margin-bottom: 20px;
-        box-shadow: 0 0 20px rgba(178, 255, 0, 0.4);
+        margin-bottom: 22px;
+        box-shadow: 0 0 22px rgba(178, 255, 0, 0.45);
       }
       .intro-title {
-        font-size: clamp(2.8rem, 7.5vw, 4.8rem);
+        font-size: clamp(2.8rem, 8vw, 5rem);
         font-weight: 800;
         line-height: 0.95;
         letter-spacing: -0.045em;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
         color: var(--white);
       }
-      .intro-title span {
-        color: var(--lime);
-        text-shadow: 0 0 25px rgba(178, 255, 0, 0.6);
-      }
+      .intro-title span { color: var(--lime); text-shadow: 0 0 28px rgba(178, 255, 0, 0.6); }
       .intro-sub {
-        font-size: 1.15rem;
-        color: rgba(239, 236, 226, 0.8);
-        margin-bottom: 30px;
-        max-width: 32em;
-        margin-inline: auto;
+        font-size: 1.12rem;
+        color: rgba(239, 236, 226, 0.82);
+        max-width: 34em;
+        margin: 0 auto 30px;
       }
-      /* Parameter Upgrade Card */
+      /* Parameter upgrade deck */
       .intro-param-deck {
         background: rgba(20, 21, 15, 0.85);
         border: 2px solid var(--lime);
         border-radius: 14px;
-        padding: 24px 20px;
-        margin-bottom: 28px;
+        padding: 22px 20px;
+        margin-bottom: 26px;
         box-shadow: 0 0 35px rgba(178, 255, 0, 0.18), inset 0 0 15px rgba(178, 255, 0, 0.08);
         display: grid;
         grid-template-columns: 1fr auto 1fr;
@@ -139,13 +143,10 @@
         backdrop-filter: blur(8px);
       }
       .intro-laser-sweep {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 3px;
+        position: absolute; top: 0; bottom: 0; width: 3px;
         background: var(--lime);
         box-shadow: 0 0 18px 4px var(--lime);
-        animation: scanLaser 2.4s ease-in-out infinite alternate;
+        animation: scanLaser 2.6s ease-in-out infinite alternate;
       }
       @keyframes scanLaser {
         0% { left: 0%; opacity: 0.2; }
@@ -162,10 +163,11 @@
         margin-bottom: 4px;
       }
       .param-col .num {
-        font-size: clamp(2rem, 5.2vw, 3rem);
+        font-size: clamp(2rem, 5.5vw, 3rem);
         font-weight: 800;
         letter-spacing: -0.04em;
         line-height: 1;
+        font-variant-numeric: tabular-nums;
       }
       .num-306 { color: var(--lime); }
       .num-9b {
@@ -173,61 +175,55 @@
         text-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
         animation: spark9B 1.8s infinite alternate;
       }
-      @keyframes spark9B {
-        from { transform: scale(1); }
-        to { transform: scale(1.04); }
-      }
-      .param-arrow {
-        font-size: 2rem;
-        color: var(--lime);
-        animation: arrowBounce 1s infinite alternate;
-      }
-      @keyframes arrowBounce {
-        from { transform: translateX(-4px); }
-        to { transform: translateX(6px); }
-      }
-      /* Live Cyber Console Output */
+      @keyframes spark9B { from { transform: scale(1); } to { transform: scale(1.05); } }
+      .param-arrow { font-size: 1.9rem; color: var(--lime); animation: arrowBounce 1s infinite alternate; }
+      @keyframes arrowBounce { from { transform: translateX(-4px); } to { transform: translateX(5px); } }
+      /* Terminal console */
       .intro-console {
-        font-family: var(--mono);
-        font-size: 0.78rem;
+        font-family: var(--mono); font-size: 0.78rem; text-align: left;
         color: var(--lime);
-        background: rgba(0, 0, 0, 0.6);
-        border: 1px solid rgba(178, 255, 0, 0.3);
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(178, 255, 0, 0.35);
         border-radius: 8px;
-        padding: 8px 14px;
-        margin-bottom: 24px;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
+        padding: 10px 16px;
+        margin: 0 auto 28px;
+        display: flex; align-items: center; gap: 10px;
+        max-width: 480px;
+        min-height: 42px;
       }
       .console-dot {
-        width: 8px;
-        height: 8px;
+        width: 8px; height: 8px; flex: none;
+        background: var(--lime); border-radius: 50%;
+        animation: blinkDot 1s steps(1) infinite;
+      }
+      @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+      #introTerminalText { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .term-cursor {
+        width: 9px; height: 16px; flex: none;
         background: var(--lime);
-        border-radius: 50%;
-        animation: blinkDot 0.8s infinite;
+        animation: blinkDot 0.9s steps(1) infinite;
       }
-      @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-      .intro-actions {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 14px;
-      }
+      /* Buttons */
+      .intro-actions { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
       .btn-sweep-enter {
-        background: var(--lime);
-        color: var(--ink);
+        position: relative; overflow: hidden;
+        background: var(--lime); color: var(--ink);
         border: 2px solid var(--ink);
         padding: 12px 28px;
         border-radius: 12px;
-        font-weight: 800;
-        font-size: 1.05rem;
+        font-weight: 800; font-size: 1.05rem;
         box-shadow: 0 0 25px rgba(178, 255, 0, 0.5);
         transition: transform 0.15s, box-shadow 0.15s;
       }
+      .btn-sweep-enter::before {
+        content: ""; position: absolute; inset: 0 auto 0 0; width: 0;
+        background: rgba(20, 21, 15, 0.22);
+        animation: launchFill 10s linear forwards;
+      }
+      @keyframes launchFill { to { width: 100%; } }
       .btn-sweep-enter:hover {
         transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 0 35px rgba(178, 255, 0, 0.8);
+        box-shadow: 0 0 38px rgba(178, 255, 0, 0.85);
       }
       .btn-skip {
         background: transparent;
@@ -238,8 +234,16 @@
         font-weight: 600;
       }
       .btn-skip:hover { color: var(--lime); border-color: var(--lime); }
+      .intro-hf {
+        position: absolute; left: 0; right: 0; bottom: 18px; z-index: 3;
+        color: rgba(239, 236, 226, 0.5);
+        font-size: 0.72rem;
+        animation: riseIn 0.7s 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+      }
+      .intro-hf:hover { color: var(--lime); }
+      .intro-hf b { color: rgba(178, 255, 0, 0.8); font-weight: 600; }
 
-      /* ---------- Live Parameter Marquee Ticker ---------- */
+      /* ---------- Marquee Ticker ---------- */
       .ticker-wrap {
         background: var(--ink);
         color: var(--paper);
@@ -250,7 +254,6 @@
       }
       .ticker-move {
         display: inline-flex;
-        gap: 2.5rem;
         padding-block: 8px;
         animation: ticker 28s linear infinite;
       }
@@ -263,18 +266,17 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
+        margin-right: 2.5rem;
         font-family: var(--mono);
         font-size: 0.82rem;
       }
       .ticker-item b { color: var(--lime); }
       .ticker-dot {
-        width: 6px;
-        height: 6px;
+        width: 6px; height: 6px;
         background: var(--lime);
         border-radius: 50%;
         display: inline-block;
       }
-
       /* ---------- Header ---------- */
       .site-header {
         position: sticky; top: 0; z-index: 30;
@@ -282,13 +284,13 @@
         border-bottom: 2px solid var(--line);
       }
       .header-inner { display: flex; align-items: center; gap: 28px; min-height: 68px; }
-      .brand { 
-        display: inline-flex; 
-        align-items: center; 
-        gap: 10px; 
-        font-weight: 800; 
-        font-size: 1.35rem; 
-        letter-spacing: -0.03em; 
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.35rem;
+        letter-spacing: -0.03em;
       }
       .brand .brand-tag {
         font-family: var(--mono);
@@ -304,8 +306,6 @@
       .main-nav a { padding: 4px 0; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 100% / 0 2px; transition: background-size 0.2s; }
       .main-nav a:hover { background-size: 100% 2px; }
       .header-actions { display: flex; align-items: center; gap: 10px; }
-      .link-btn { border: 0; background: none; padding: 8px 6px; font-weight: 500; font-size: 0.95rem; }
-      .link-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 10px;
         min-height: 46px; padding: 0 20px;
@@ -327,7 +327,6 @@
       .mobile-nav[hidden] { display: none; }
       .mobile-nav a { display: block; padding: 12px 0; border-bottom: 1px solid rgba(20, 21, 15, 0.15); font-weight: 500; }
       .mobile-nav .btn { margin-top: 16px; width: 100%; }
-
       /* ---------- Hero ---------- */
       .hero-bg {
         background-image:
@@ -351,7 +350,6 @@
       .mark { background: linear-gradient(transparent 58%, var(--lime) 58% 92%, transparent 92%); padding: 0 4px; margin: 0 -4px; }
       .lede { max-width: 33em; margin-top: 26px; font-size: 1.15rem; color: #34362b; }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
-
       /* Spreadsheet Broom Animation */
       .demo { position: relative; padding-left: 38px; }
       .sheet { position: relative; background: var(--white); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 8px 8px 0 var(--ink); transition: transform 0.2s; }
@@ -372,7 +370,15 @@
       }
       .row.head { color: var(--soft); border-bottom: 1.5px dashed rgba(20, 21, 15, 0.3); text-transform: uppercase; font-size: 0.68rem; transform: none; }
       .row span:last-child { text-align: right; }
-      .row.bad { background: #f6d9a0; }
+      /* Bad rows are planted errors: red tint so they read as data, not typos */
+      .row.bad { background: #f5cfc2; }
+      .typo-cell {
+        color: var(--red);
+        font-weight: 700;
+        text-decoration: underline wavy;
+        text-decoration-color: var(--red);
+        text-underline-offset: 3px;
+      }
       .row.swept { transform: translateX(120%) rotate(8deg); opacity: 0; }
       .row.gone { height: 0; padding: 0 18px; margin: 0; }
       .row.tidy { --x: 0px; --r: 0deg; background: #e8f9c2; }
@@ -386,12 +392,10 @@
       .report p { font-size: 0.93rem; line-height: 1.45; font-weight: 500; }
       .demo-caption { margin-top: 16px; color: var(--soft); display: flex; align-items: center; justify-content: space-between; }
       .no-anim, .no-anim * { transition: none !important; }
-
       /* ---------- Shared Section Bits ---------- */
       section { padding-block: 100px; position: relative; }
       .label { display: inline-block; margin-bottom: 18px; padding-bottom: 3px; border-bottom: 2px solid var(--ink); text-transform: uppercase; font-weight: 700; }
       h2 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); line-height: 1; font-weight: 800; letter-spacing: -0.04em; text-wrap: balance; max-width: 14em; }
-
       /* ---------- What it does ---------- */
       .jobs { margin-top: 56px; border-top: 2px solid var(--ink); }
       .job {
@@ -404,7 +408,6 @@
       .job h3 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
       .job p { max-width: 36em; color: #34362b; }
       .jobs-end { margin-top: 28px; max-width: 34em; font-size: 1.15rem; font-weight: 500; }
-
       /* ---------- Live CSV Cleaner Preview ---------- */
       .preview-section {
         background: var(--paper-dark);
@@ -452,6 +455,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
         background: var(--paper);
         cursor: pointer;
         transition: background 0.2s, border-color 0.2s;
@@ -460,6 +464,7 @@
         background: #f4f2e8;
         border-color: var(--lime-deep);
       }
+      .dropzone-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .query-input {
         width: 100%;
         padding: 14px 16px;
@@ -514,7 +519,6 @@
         margin-left: 2px;
       }
       @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
       /* ---------- Models ---------- */
       .models { background: var(--ink); color: var(--paper); border-block: 2px solid var(--ink); }
       .models .label { border-color: var(--paper); }
@@ -551,7 +555,8 @@
       .pill-blue { border-color: #38bdf8; background: #0f172a; color: #38bdf8; }
       .models-note { margin-top: 36px; max-width: 42em; color: rgba(239, 236, 226, 0.78); }
       .models-note strong { color: var(--lime); font-weight: 600; }
-
+      .models-note a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+      .models-note a:hover { text-shadow: 0 0 12px rgba(178, 255, 0, 0.6); }
       /* ---------- Roadmap ---------- */
       .roadmap-top { display: flex; justify-content: space-between; align-items: end; gap: 40px; flex-wrap: wrap; }
       .roadmap-top p { max-width: 24em; color: var(--soft); }
@@ -564,24 +569,22 @@
       .months { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: 22px; color: var(--soft); text-align: center; font-size: 0.68rem; }
       .months span:first-child { text-align: left; padding-left: 4px; }
       .year-title { position: absolute; top: -34px; left: 0; color: var(--soft); }
-      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; border-top: 2px solid var(--ink); }
-      .step { padding: 26px 24px 8px 0; }
-      .step + .step { padding-left: 24px; border-left: 2px solid var(--ink); }
+      .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 56px; border-top: 2px solid var(--ink); }
+      .step { padding: 26px 18px 8px 0; }
+      .step + .step { padding-left: 18px; border-left: 2px solid var(--ink); }
       .step-date { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
       .step-date b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 500; font-size: 0.72rem; }
       .step.next .step-date b { background: var(--lime); color: var(--ink); border: 2px solid var(--ink); }
       .step.blue-step .step-date b { background: #38bdf8; color: var(--ink); border: 2px solid var(--ink); }
-      .step h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 10px; }
-      .step p { color: #34362b; font-size: 0.96rem; }
-
+      .step h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 10px; }
+      .step p { color: #34362b; font-size: 0.94rem; }
       /* ---------- About ---------- */
       .about { background: var(--lime); border-block: 2px solid var(--ink); }
       .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
       .about h2 { max-width: 9em; }
       .about-text p { margin-bottom: 18px; font-size: 1.12rem; max-width: 30em; }
       .about-text .fine { margin-top: 28px; padding: 16px 18px; border: 2px dashed var(--ink); border-radius: 10px; font-size: 0.95rem; background: rgba(251, 250, 245, 0.4); }
-      .about-text .btn { margin-top: 10px; }
-
+      .about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
       /* ---------- End ---------- */
       .end { padding-block: 100px 90px; }
       .end h2 { max-width: 14em; }
@@ -592,34 +595,36 @@
       .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--soft); }
       .footer-inner .brand { color: var(--ink); font-size: 1.15rem; }
       .footer-inner a.mono:hover { color: var(--ink); text-decoration: underline; }
-
       /* ---------- Modal ---------- */
       .modal[hidden] { display: none; }
       .modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; background: rgba(20, 21, 15, 0.6); backdrop-filter: blur(3px); }
-      .modal-card { position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; padding: 34px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--lime); }
+      .modal-card { position: relative; width: min(460px, 100%); max-height: 100%; overflow: auto; padding: 34px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 8px 8px 0 var(--lime); }
       .modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 8px; background: transparent; font-size: 1.2rem; line-height: 1; }
       .modal-close:hover { background: var(--paper-dark); }
       .modal-card h2 { font-size: 2.2rem; margin-bottom: 8px; }
       .modal-intro { color: var(--soft); font-size: 0.95rem; }
-      .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0 18px; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
-      .auth-tab { padding: 10px; border: 0; background: transparent; font-weight: 500; }
-      .auth-tab + .auth-tab { border-left: 2px solid var(--ink); }
-      .auth-tab.selected { background: var(--ink); color: var(--paper); }
-      .auth-form { display: grid; gap: 14px; }
-      .auth-form[hidden] { display: none; }
-      .auth-form label { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 500; }
-      .auth-form input { width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--white); outline: 0; }
-      .auth-form input:focus { box-shadow: 0 0 0 3px var(--lime); }
-      .auth-form .btn { width: 100%; margin-top: 4px; }
-      .form-message { min-height: 22px; margin-top: 12px; color: var(--red); font-size: 0.88rem; font-weight: 500; }
-      .modal-foot { margin-top: 6px; color: var(--soft); font-size: 0.8rem; }
-
+      .build-list { display: grid; gap: 18px; margin: 22px 0 4px; counter-reset: build; }
+      .build-list li { position: relative; padding-left: 36px; }
+      .build-list li::before {
+        content: counter(build);
+        counter-increment: build;
+        position: absolute; left: 0; top: 0;
+        display: grid; place-items: center;
+        width: 26px; height: 26px;
+        border: 2px solid var(--ink); border-radius: 50%;
+        background: var(--lime);
+        font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+      }
+      .build-list b { display: block; font-size: 1.02rem; margin-bottom: 3px; }
+      .build-list span { color: var(--soft); font-size: 0.92rem; line-height: 1.5; }
+      .build-link { width: 100%; margin-top: 18px; }
+      .modal-foot { margin-top: 14px; color: var(--soft); font-size: 0.8rem; }
       /* ---------- Responsive ---------- */
       @media (max-width: 980px) {
         .hero { grid-template-columns: 1fr; gap: 56px; padding-block: 60px 72px; }
         .demo { max-width: 520px; }
         .steps { grid-template-columns: 1fr 1fr; }
-        .step:nth-child(3) { padding-left: 0; border-left: 0; }
+        .step:nth-child(odd) { padding-left: 0; border-left: 0; }
         .step:nth-child(n+3) { border-top: 2px solid var(--ink); margin-top: 26px; }
         .about-grid { grid-template-columns: 1fr; gap: 36px; }
         .preview-controls { grid-template-columns: 1fr; }
@@ -627,7 +632,7 @@
       @media (max-width: 760px) {
         body { font-size: 16px; }
         .wrap { width: calc(100% - 32px); }
-        .main-nav, .header-actions .link-btn, .header-actions .btn { display: none; }
+        .main-nav { display: none; }
         .menu-btn { display: block; }
         .header-actions { margin-left: auto; }
         section { padding-block: 72px; }
@@ -647,6 +652,12 @@
         .about-text p { font-size: 1.05rem; }
         .modal-card { padding: 28px 20px; }
       }
+      @media (max-width: 520px) {
+        .intro-param-deck { gap: 10px; padding: 18px 14px; }
+        .intro-console { max-width: 100%; }
+        .intro-actions { flex-direction: column; }
+        .btn-sweep-enter, .btn-skip { width: 100%; }
+      }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         * { animation: none !important; transition: none !important; }
@@ -655,51 +666,53 @@
     </style>
   </head>
   <body class="intro-active">
+    <!-- All Hugging Face links point to: https://huggingface.co/JP-AI-2026 (header, mobile nav, models note, About, end section, footer, build modal, and splash). -->
     <!-- =========================================================
-         HIGH-OCTANE CYBER INTRO OVERLAY
+         SPLASH SCREEN
          ========================================================= -->
-    <div id="introOverlay" aria-label="Sweep AI Interactive Intro">
+    <div id="introOverlay" role="dialog" aria-modal="true" aria-label="Sweep AI intro">
       <canvas id="introCanvas"></canvas>
+      <div class="intro-grid" aria-hidden="true"></div>
       <div class="intro-container">
-        <div class="intro-badge">Year 7 AI Initiative</div>
+        <p class="intro-badge">Year 7 AI Initiative</p>
         <h1 class="intro-title">Sweep <span>AI</span></h1>
         <p class="intro-sub">
-          Cleaning corrupted tables, parsing ugly databases, and generating reports.
+          Models that read messy spreadsheets and databases, sweep out the broken rows, and write the report for you.
         </p>
-        <!-- Parameter Scale Upgrade Display -->
         <div class="intro-param-deck">
-          <div class="intro-laser-sweep"></div>
+          <div class="intro-laser-sweep" aria-hidden="true"></div>
           <div class="param-col">
-            <small>January Model</small>
-            <div class="num num-306" id="counter306">306M</div>
-            <small style="margin-top:4px;">Parameters</small>
+            <small>January</small>
+            <div class="num num-306" id="counter306">0M</div>
+            <small>parameters</small>
           </div>
-          <div class="param-arrow">⚡</div>
+          <div class="param-arrow" aria-hidden="true">⚡</div>
           <div class="param-col">
-            <small>February Scale-up</small>
-            <div class="num num-9b" id="counter9B">9B</div>
-            <small style="margin-top:4px;">Reasoning Core</small>
+            <small>February</small>
+            <div class="num num-9b" id="counter9B">0B</div>
+            <small>reasoning core</small>
           </div>
         </div>
         <div class="intro-console">
-          <span class="console-dot"></span>
-          <span id="introTerminalText">> Initializing Sweep.1 preview weights...</span>
+          <span class="console-dot" aria-hidden="true"></span>
+          <span id="introTerminalText"></span>
+          <span class="term-cursor" aria-hidden="true"></span>
         </div>
         <div class="intro-actions">
-          <button class="btn btn-sweep-enter" id="enterSiteBtn" type="button">
-            Launch Sweep AI ↓
-          </button>
-          <button class="btn btn-skip" id="skipIntroBtn" type="button">Skip</button>
+          <button class="btn-sweep-enter" id="enterSiteBtn" type="button">Launch Sweep AI ↓</button>
+          <button class="btn-skip" id="skipIntroBtn" type="button">Skip intro</button>
         </div>
       </div>
+      <a class="intro-hf mono" href="https://huggingface.co/JP-AI-2026" target="_blank" rel="noopener">
+        models on → <b>huggingface.co/JP-AI-2026</b>
+      </a>
     </div>
-
     <!-- Header -->
     <header class="site-header" id="top">
       <div class="wrap header-inner">
         <a class="brand" href="#top" aria-label="Sweep AI, back to top">
           Sweep AI
-          <span class="brand-tag">306M ➔ 9B</span>
+          <span class="brand-tag">Preview</span>
         </a>
         <nav class="main-nav" aria-label="Main">
           <a href="#what">What it does</a>
@@ -707,10 +720,9 @@
           <a href="#models">Models</a>
           <a href="#roadmap">Roadmap</a>
           <a href="#about">About us</a>
+          <a href="https://huggingface.co/JP-AI-2026" target="_blank" rel="noopener">Hugging Face ↗</a>
         </nav>
         <div class="header-actions">
-          <button class="link-btn" id="loginButton" type="button">Log in</button>
-          <button class="btn btn-dark btn-small" id="signupButton" type="button">Sign up</button>
           <button class="menu-btn" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu">
             <span></span><span></span><span></span>
           </button>
@@ -722,22 +734,22 @@
         <a href="#models">Models</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#about">About us</a>
-        <button class="btn btn-dark" id="mobileSignupButton" type="button">Sign up</button>
+        <a class="btn btn-dark" href="https://huggingface.co/JP-AI-2026" target="_blank" rel="noopener">Hugging Face ↗</a>
       </nav>
     </header>
-
-    <!-- Marquee Parameter Ticker -->
+    <!-- Marquee Ticker -->
     <div class="ticker-wrap" aria-hidden="true">
       <div class="ticker-move">
-        <span class="ticker-item"><span class="ticker-dot"></span> <b>SWEEP.1 PREVIEW:</b> 306M PARAMETERS COMING JAN 2027</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> <b>FEBRUARY UPGRADE:</b> EXPANDING TO 9B REASONING ENGINE</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> <b>SWEEP.1:</b> LOOK · ANALYSE · REPORT</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> READS BIG SPREADSHEETS AND WHOLE DATABASES</span>
         <span class="ticker-item"><span class="ticker-dot"></span> BUILT BY TWO YEAR 7 STUDENTS</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> ZERO-LEAK LOCAL REASONING</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> <b>SWEEP.1 PREVIEW:</b> 306M PARAMETERS COMING JAN 2027</span>
-        <span class="ticker-item"><span class="ticker-dot"></span> <b>FEBRUARY UPGRADE:</b> EXPANDING TO 9B REASONING ENGINE</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> <b>LOCAL FIRST:</b> ZERO-LEAK REASONING</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> <b>SWEEP.1:</b> LOOK · ANALYSE · REPORT</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> READS BIG SPREADSHEETS AND WHOLE DATABASES</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> BUILT BY TWO YEAR 7 STUDENTS</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> <b>LOCAL FIRST:</b> ZERO-LEAK REASONING</span>
       </div>
     </div>
-
     <main>
       <!-- Hero -->
       <div class="hero-bg">
@@ -745,7 +757,6 @@
           <div>
             <div class="tag-wrap">
               <p class="tag mono"><span class="tag-pulse"></span> Year 7 project · not released yet</p>
-              <p class="tag mono" style="background:var(--lime);">306M Model · 9B in Feb</p>
             </div>
             <h1>Sweep goes through your <span class="mark">messy data</span> so you don't have to.</h1>
             <p class="lede">
@@ -769,9 +780,9 @@
                 <div class="row head"><span>region</span><span>month</span><span>sales</span></div>
                 <div class="row keep" style="--x:6px;--r:-0.8deg"><span>north</span><span>jan</span><span>4,210</span></div>
                 <div class="row bad" style="--x:-8px;--r:0.9deg"><span>North</span><span>jan</span><span>4,210</span></div>
-                <div class="row bad" style="--x:10px;--r:-0.6deg"><span>south</span><span>jan</span><span>N/A</span></div>
+                <div class="row bad" style="--x:10px;--r:-0.6deg"><span>south</span><span>jan</span><span class="typo-cell">N/A</span></div>
                 <div class="row keep" style="--x:-5px;--r:0.7deg"><span>south</span><span>feb</span><span>3,980</span></div>
-                <div class="row bad" style="--x:8px;--r:-1deg"><span></span><span>feb</span><span>5,1o0</span></div>
+                <div class="row bad" style="--x:8px;--r:-1deg"><span></span><span>feb</span><span class="typo-cell">5,1o0</span></div>
                 <div class="row keep" style="--x:-7px;--r:0.5deg"><span>north</span><span>mar</span><span>5,460</span></div>
                 <div class="row keep" style="--x:4px;--r:-0.6deg"><span>south</span><span>mar</span><span>4,720</span></div>
                 <svg class="broom off" id="broom" viewBox="0 0 92 32" aria-hidden="true">
@@ -782,18 +793,17 @@
                 </svg>
               </div>
               <div class="report" id="report">
-                <span class="mono">Sweep.1 (306M Parameters) Summary</span>
+                <span class="mono">Sweep.1 Summary</span>
                 <p>North grew about 30% from January to March. South is up 19% from February to March. We dropped 1 duplicate and 2 broken rows.</p>
               </div>
             </div>
             <figcaption class="demo-caption mono">
-              <span>Automatic broom demo</span>
+              <span>Rows in red = planted errors</span>
               <span style="color:var(--lime-deep); font-weight:600;">Status: 3 anomalies swept</span>
             </figcaption>
           </figure>
         </div>
       </div>
-
       <!-- What it does -->
       <section id="what">
         <div class="wrap">
@@ -819,14 +829,13 @@
           <p class="jobs-end">Each new model should do all three better than the last one. That's the whole plan.</p>
         </div>
       </section>
-
       <!-- Live Preview Interactive CSV Section -->
       <section class="preview-section" id="live-preview">
         <div class="wrap">
           <p class="label mono">Live Interactive Preview</p>
           <h2>Try Sweep on your own data.</h2>
           <p style="color:var(--soft); max-width:32em; margin-top:10px;">
-            Test our prototype model logic right in your browser. Upload your own CSV or load our deliberately broken sample file.
+            A deliberately broken sample is loaded and ready — hit Sweep &amp; Analyse, or drop in your own CSV.
           </p>
           <div class="preview-card">
             <div class="preview-header">
@@ -835,17 +844,17 @@
                 <h3 style="font-size:1.45rem; font-weight:800; margin-top:6px;">In-Browser Data Sweeper</h3>
               </div>
               <button class="btn btn-plain btn-small" id="load-sample-btn" type="button">
-                Load sample broken CSV
+                Reset to sample CSV
               </button>
             </div>
             <div class="preview-controls">
               <label class="file-dropzone" for="csv-file-input">
-                <span class="mono" id="file-label-text">Select or drop a CSV file here...</span>
+                <span class="mono dropzone-label" id="file-label-text">Loaded: q1_sample_messy_data.csv — drop your own to replace</span>
                 <input type="file" id="csv-file-input" accept=".csv,.txt" style="display:none;" />
                 <span class="btn btn-dark btn-small" style="pointer-events:none;">Browse</span>
               </label>
               <button class="btn btn-lime" id="analyze-btn" type="button">
-                Sweep & Analyse ⚡
+                Sweep &amp; Analyse ⚡
               </button>
             </div>
             <div style="margin-top: 14px;">
@@ -861,12 +870,11 @@
           </div>
         </div>
       </section>
-
       <!-- Models -->
       <section class="models" id="models">
         <div class="wrap">
           <p class="label mono">02 · The models</p>
-          <h2>Four models, from small to big.</h2>
+          <h2>Five models, from small to big.</h2>
           <div class="ledger">
             <div class="ledger-head mono"><span>Name</span><span>What it's for</span><span>Runs on</span><span>Aiming for</span></div>
             <!-- Sweep.1: 306M -->
@@ -909,18 +917,17 @@
             </article>
           </div>
           <p class="models-note">
-            <strong>Our rule:</strong> a bigger model should give better answers, not just more of them. We jump from <strong>306M parameters</strong> in January to <strong>9B in February</strong> so we can test edge cases first, then scale the intellect.
+            <strong>Our rule:</strong> a bigger model should give better answers, not just more of them. We jump from <strong>306M parameters</strong> in January to <strong>9B in February</strong> so we can test edge cases first, then scale the intellect. Every checkpoint we release lands on our <a href="https://huggingface.co/JP-AI-2026" target="_blank" rel="noopener">Hugging Face profile ↗</a>
           </p>
         </div>
       </section>
-
       <!-- Roadmap -->
       <section id="roadmap">
         <div class="wrap">
           <div class="roadmap-top">
             <div>
               <p class="label mono">03 · Roadmap</p>
-              <h2>One year, four steps.</h2>
+              <h2>One year, five milestones.</h2>
             </div>
             <p>These dates are goals. If something needs more testing, the date moves.</p>
           </div>
@@ -929,7 +936,7 @@
             <div class="year-line">
               <span class="stop next" style="left:4.2%" title="Sweep.1 306M">1</span>
               <span class="stop blue-stop" style="left:12.5%" title="9B Scale-up in Feb">★</span>
-              <span class="stop" style="left:20.8%">2</span>
+              <span class="stop" style="left:20.8%" title="Sweep Lite">2</span>
               <span class="stop" style="left:48.3%">3</span>
               <span class="stop" style="left:81.7%">4</span>
             </div>
@@ -949,6 +956,11 @@
               <p>Upgrade to a 9-billion parameter model for deep cross-table reasoning, correlation analysis, and zero-shot formulas.</p>
             </li>
             <li class="step">
+              <p class="step-date mono"><b>2</b> March · Sweep Lite</p>
+              <h3>Ship Sweep Lite</h3>
+              <p>The smaller, quicker model: simple questions and short summaries on machines with less room.</p>
+            </li>
+            <li class="step">
               <p class="step-date mono"><b>3</b> Late June</p>
               <h3>Launch Sweep Latest</h3>
               <p>A desktop model that runs natively on your machine, with full database connectivity and zero cloud latency.</p>
@@ -961,7 +973,6 @@
           </ol>
         </div>
       </section>
-
       <!-- About -->
       <section class="about" id="about">
         <div class="wrap about-grid">
@@ -973,162 +984,282 @@
             <p>We want to make models that can help with big databases: look at the data, analyse it, and report back on what matters.</p>
             <p>We're starting modest with our 306M parameter test weights in January, then applying everything we learned to deploy the 9B parameter model in February.</p>
             <p class="fine">Sweep is a learning project. The dates and features on this page are goals. You can't use any of these models in production yet.</p>
-            <button class="btn btn-dark" id="aboutSignupButton" type="button">Make an account</button>
+            <div class="about-actions">
+              <button class="btn btn-dark" id="howBuildBtn" type="button">How we're building it</button>
+              <a class="btn btn-plain" href="https://huggingface.co/JP-AI-2026" target="_blank" rel="noopener">Hugging Face ↗</a>
+            </div>
           </div>
         </div>
       </section>
-
       <!-- End -->
       <section class="end">
         <div class="wrap end-row">
           <h2>Sweep.1 (306M) arrives in January. The 9B model follows in February.</h2>
           <div class="end-side">
-            <p>Demo accounts stay inside your local browser. Join now to save your test sweeps and track our training checkpoints.</p>
-            <button class="btn btn-lime" id="joinSignupButton" type="button">Try the account demo</button>
+            <p>Checkpoints, demo spaces, and training write-ups land on our Hugging Face as they happen. Watch the whole thing in the open.</p>
+            <a class="btn btn-lime" href="https://huggingface.co/JP-AI-2026" target="_blank" rel="noopener">Follow on Hugging Face ↗</a>
           </div>
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <a class="brand" href="#top" aria-label="Sweep AI, back to top">
           Sweep AI
         </a>
         <p class="mono">© 2026–2027 Sweep AI. A Year 7 school project, not a company.</p>
+        <a class="mono" href="https://huggingface.co/JP-AI-2026" target="_blank" rel="noopener">Hugging Face ↗</a>
         <a class="mono" href="#top">Back to top ↑</a>
       </div>
     </footer>
-
-    <!-- Auth Modal -->
-    <div class="modal" id="authModal" hidden aria-hidden="true">
-      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-        <button class="modal-close" type="button" id="closeModal" aria-label="Close">×</button>
-        <h2 id="authTitle">Welcome back.</h2>
-        <p class="modal-intro" id="authIntro">Log in to your demo account.</p>
-        <div class="auth-tabs">
-          <button class="auth-tab selected" id="loginTab" type="button">Log in</button>
-          <button class="auth-tab" id="signupTab" type="button">Sign up</button>
-        </div>
-        <form class="auth-form" id="loginForm">
-          <label>Email<input id="loginEmail" type="email" required placeholder="you@example.com" autocomplete="email" /></label>
-          <label>Password<input id="loginPassword" type="password" required placeholder="Your password" autocomplete="current-password" /></label>
-          <button class="btn btn-dark" type="submit">Log in</button>
-        </form>
-        <form class="auth-form" id="signupForm" hidden>
-          <label>Name<input id="signupName" type="text" required placeholder="Your name" autocomplete="name" /></label>
-          <label>Email<input id="signupEmail" type="email" required placeholder="you@example.com" autocomplete="email" /></label>
-          <label>Password<input id="signupPassword" type="password" minlength="6" required placeholder="At least 6 characters" autocomplete="new-password" /></label>
-          <button class="btn btn-dark" type="submit">Create account</button>
-        </form>
-        <p class="form-message" id="authMessage" role="status"></p>
-        <p class="modal-foot">Demo only. Your details are saved in this browser and nowhere else. Don't use a real password.</p>
+    <!-- "How we're building it" Modal -->
+    <div class="modal" id="buildModal" hidden aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="buildTitle">
+        <button class="modal-close" type="button" id="closeBuildModal" aria-label="Close">×</button>
+        <h2 id="buildTitle">How we're building it.</h2>
+        <p class="modal-intro">The short, honest version.</p>
+        <ol class="build-list">
+          <li>
+            <b>The data</b>
+            <span>We generate messy spreadsheets on purpose — duplicates, blanks, units that don't match, and typos like 5,1o0. Every planted error is tracked, so we know exactly what Sweep should find.</span>
+          </li>
+          <li>
+            <b>The models</b>
+            <span>Start at 306M so training runs overnight and mistakes are cheap. Scale to 9B in February only once the small model stops embarrassing us.</span>
+          </li>
+          <li>
+            <b>The benchmark</b>
+            <span>A sweep only counts if someone who never opened the file can follow the report. We test write-ups on actual humans (our mums, mostly).</span>
+          </li>
+          <li>
+            <b>The stack</b>
+            <span>Python, PyTorch, one shared GPU, and every checkpoint pushed straight to Hugging Face so anyone can run what we release.</span>
+          </li>
+        </ol>
+        <a class="btn btn-dark build-link" href="https://huggingface.co/JP-AI-2026" target="_blank" rel="noopener">See our models on Hugging Face ↗</a>
+        <p class="modal-foot">This is a plan, not a promise — same rule as the roadmap dates.</p>
       </div>
     </div>
-
     <script>
       /* =========================================================
-         1. DYNAMIC CYBER INTRO CANVAS & TYPEWRITER SCRIPT
+         1. SPLASH SCREEN — LASER SWEEP CANVAS, COUNTERS,
+            TYPEWRITER TERMINAL, AUTO-LAUNCH
          ========================================================= */
       (function () {
         var overlay = document.getElementById("introOverlay");
         var enterBtn = document.getElementById("enterSiteBtn");
         var skipBtn = document.getElementById("skipIntroBtn");
         var canvas = document.getElementById("introCanvas");
-        var ctx = canvas.getContext("2d");
         var termText = document.getElementById("introTerminalText");
+        var counter306 = document.getElementById("counter306");
+        var counter9B = document.getElementById("counter9B");
+
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) {
+          overlay.style.display = "none";
+          document.body.classList.remove("intro-active");
+          return;
+        }
+
+        var closed = false;
+        var AUTO_MS = 10000; /* must match the launchFill CSS animation (10s) */
+        var termTimer = null;
+
+        /* ---------- Canvas setup (crisp on retina) ---------- */
+        var ctx = canvas.getContext("2d");
         var width, height;
         function resize() {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          canvas.style.width = width + "px";
+          canvas.style.height = height + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
         window.addEventListener("resize", resize);
         resize();
-        
-        // Messy and clean data particle matrix
+
+        /* ---------- Particles: corrupt tokens that get swept clean ---------- */
+        var dirtyWords = ["#ERR!", "DIV/0", "N/A", "NaN", "null", "dup_row", "5,1o0", "misc2", "MISSING", "???"];
+        var cleanWords = ["306M", "9B", "SWEEP.1", "TIDY", "CLEAN", "PARSED", "VALID", "SUM"];
         var particles = [];
-        var dirtyWords = ["#ERR!", "DIV/0", "N/A", "NaN", "null", "dup_row", "5,1o0", "corrupt_data", "$$$", "misc2", "MISSING"];
-        var cleanWords = ["306M", "9B_FEBRUARY", "SWEEP.1", "TIDY", "CLEAN", "VALID", "100%", "PARSED"];
-        for (var i = 0; i < 48; i++) {
+        var COUNT = width < 700 ? 34 : 56;
+        for (var i = 0; i < COUNT; i++) {
           particles.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 1.2,
-            vy: (Math.random() - 0.5) * 1.2,
-            text: dirtyWords[Math.floor(Math.random() * dirtyWords.length)],
+            vx: (Math.random() - 0.5) * 1.1,
+            vy: (Math.random() - 0.5) * 1.1,
+            word: dirtyWords[Math.floor(Math.random() * dirtyWords.length)],
             clean: false,
-            size: Math.floor(Math.random() * 5) + 11,
-            opacity: Math.random() * 0.7 + 0.2
+            size: 11 + Math.floor(Math.random() * 5),
+            alpha: 0.25 + Math.random() * 0.6,
+            flash: 0
           });
         }
+
+        /* Cursor makes particles dodge — the splash reacts to you */
+        var mouse = { x: -9999, y: -9999 };
+        overlay.addEventListener("mousemove", function (e) {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        });
+
+        var laserPhase = Math.random() * Math.PI * 2;
         var laserX = 0;
-        var laserDir = 1;
-        function animateCanvas() {
-          if (overlay.classList.contains("hide")) return;
+
+        function loop() {
+          if (closed) return;
           ctx.clearRect(0, 0, width, height);
-          laserX += 4 * laserDir;
-          if (laserX > width) laserDir = -1;
-          if (laserX < 0) laserDir = 1;
-          
-          // Draw vertical laser wave
-          var grad = ctx.createLinearGradient(laserX - 40, 0, laserX + 40, 0);
-          grad.addColorStop(0, "rgba(178, 255, 0, 0)");
-          grad.addColorStop(0.5, "rgba(178, 255, 0, 0.15)");
-          grad.addColorStop(1, "rgba(178, 255, 0, 0)");
-          ctx.fillStyle = grad;
-          ctx.fillRect(laserX - 40, 0, 80, height);
-          
-          // Draw particles
+
+          /* Laser sweeps smoothly side to side */
+          laserPhase += 0.0035;
+          laserX = (Math.sin(laserPhase) * 0.5 + 0.5) * (width + 240) - 120;
+
+          var bandW = 90;
+          var g = ctx.createLinearGradient(laserX - bandW / 2, 0, laserX + bandW / 2, 0);
+          g.addColorStop(0, "rgba(178, 255, 0, 0)");
+          g.addColorStop(0.5, "rgba(178, 255, 0, 0.14)");
+          g.addColorStop(1, "rgba(178, 255, 0, 0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(laserX - bandW / 2, 0, bandW, height);
+          ctx.fillStyle = "rgba(178, 255, 0, 0.85)";
+          ctx.fillRect(laserX - 1, 0, 2, height);
+
           for (var p = 0; p < particles.length; p++) {
             var pt = particles[p];
             pt.x += pt.vx;
             pt.y += pt.vy;
-            if (pt.x < -40) pt.x = width + 40;
-            if (pt.x > width + 40) pt.x = -40;
-            if (pt.y < -40) pt.y = height + 40;
-            if (pt.y > height + 40) pt.y = -40;
-            
-            // When laser sweeps over particle, transform into clean data
-            if (Math.abs(pt.x - laserX) < 15 && !pt.clean) {
-              pt.clean = true;
-              pt.text = cleanWords[Math.floor(Math.random() * cleanWords.length)];
+
+            /* dodge the cursor */
+            var dx = pt.x - mouse.x, dy = pt.y - mouse.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 < 14400 && d2 > 0.01) {
+              var d = Math.sqrt(d2);
+              pt.x += (dx / d) * 1.6;
+              pt.y += (dy / d) * 1.6;
             }
+
+            /* wrap around edges */
+            if (pt.x < -60) pt.x = width + 60;
+            if (pt.x > width + 60) pt.x = -60;
+            if (pt.y < -30) pt.y = height + 30;
+            if (pt.y > height + 30) pt.y = -30;
+
+            /* laser flips dirty → clean with a flash */
+            if (!pt.clean && Math.abs(pt.x - laserX) < 22) {
+              pt.clean = true;
+              pt.flash = 1;
+              pt.word = cleanWords[Math.floor(Math.random() * cleanWords.length)];
+            }
+            /* occasionally re-corrupt so the show never stops */
+            if (pt.clean && Math.random() < 0.0025) {
+              pt.clean = false;
+              pt.word = dirtyWords[Math.floor(Math.random() * dirtyWords.length)];
+            }
+
             ctx.font = pt.size + "px 'IBM Plex Mono', monospace";
             ctx.fillStyle = pt.clean
-              ? "rgba(178, 255, 0, " + pt.opacity + ")"
-              : "rgba(200, 68, 43, " + (pt.opacity * 0.75) + ")";
-            ctx.fillText(pt.text, pt.x, pt.y);
+              ? "rgba(178, 255, 0, " + pt.alpha + ")"
+              : "rgba(200, 68, 43, " + pt.alpha * 0.8 + ")";
+            ctx.fillText(pt.word, pt.x, pt.y);
+
+            if (pt.flash > 0.02) {
+              pt.flash *= 0.92;
+              ctx.strokeStyle = "rgba(178, 255, 0, " + pt.flash + ")";
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y - 4, (1 - pt.flash) * 28 + 4, 0, Math.PI * 2);
+              ctx.stroke();
+            }
           }
-          requestAnimationFrame(animateCanvas);
+          requestAnimationFrame(loop);
         }
-        animateCanvas();
-        
-        // Terminal text ticker
-        var logMessages = [
-          "> Initializing Sweep.1 preview weights...",
-          "> 306M parameter core active (Jan 2027)...",
-          "> Scaling to 9B parameter engine (Feb 2027)...",
-          "> Ready to sweep corrupt databases."
+        loop();
+
+        /* ---------- Animated parameter counters ---------- */
+        function countTo(el, target, suffix, duration, delay) {
+          setTimeout(function () {
+            if (closed) return;
+            var t0 = performance.now();
+            (function frame(now) {
+              if (closed) return;
+              var p = Math.min((now - t0) / duration, 1);
+              var eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.round(target * eased) + suffix;
+              if (p < 1) requestAnimationFrame(frame);
+            })(performance.now());
+          }, delay);
+        }
+        countTo(counter306, 306, "M", 1100, 500);
+        countTo(counter9B, 9, "B", 700, 1500);
+
+        /* ---------- Terminal: type → hold → backspace → next line ---------- */
+        var termLines = [
+          "> booting Sweep.1 preview weights…",
+          "> 306M core online",
+          "> 1,204 bad cells swept",
+          "> 9B upgrade queued for Feb",
+          "> ready — hit LAUNCH"
         ];
-        var msgIdx = 0;
-        setInterval(function () {
-          msgIdx = (msgIdx + 1) % logMessages.length;
-          if (termText) termText.textContent = logMessages[msgIdx];
-        }, 1800);
+        var li = 0;
+        function typeLine() {
+          if (closed) return;
+          var line = termLines[li];
+          var i = 0;
+          (function type() {
+            if (closed) return;
+            if (i <= line.length) {
+              termText.textContent = line.slice(0, i);
+              i++;
+              termTimer = setTimeout(type, 24 + Math.random() * 40);
+            } else {
+              termTimer = setTimeout(eraseLine, 1500);
+            }
+          })();
+        }
+        function eraseLine() {
+          if (closed) return;
+          var shown = termLines[li];
+          (function erase() {
+            if (closed) return;
+            if (shown.length > 0) {
+              shown = shown.slice(0, -1);
+              termText.textContent = shown;
+              termTimer = setTimeout(erase, 10);
+            } else {
+              li = (li + 1) % termLines.length;
+              termTimer = setTimeout(typeLine, 350);
+            }
+          })();
+        }
+        typeLine();
+
+        /* ---------- Closing the splash ---------- */
         function closeIntro() {
+          if (closed) return;
+          closed = true;
+          clearTimeout(autoTimer);
+          clearTimeout(termTimer);
           overlay.classList.add("hide");
+          overlay.setAttribute("aria-hidden", "true");
           document.body.classList.remove("intro-active");
+          /* fully remove from the a11y tree once the exit animation ends */
+          setTimeout(function () { overlay.style.display = "none"; }, 1000);
         }
         enterBtn.addEventListener("click", closeIntro);
         skipBtn.addEventListener("click", closeIntro);
-        
-        // Auto close after 7 seconds if left unattended
-        var autoTimer = setTimeout(function () {
-          if (!overlay.classList.contains("hide")) closeIntro();
-        }, 7000);
-        [enterBtn, skipBtn].forEach(function (btn) {
-          btn.addEventListener("click", function () { clearTimeout(autoTimer); });
+        document.addEventListener("keydown", function (e) {
+          if (closed) return;
+          if (e.key === "Enter" || e.key === "Escape" || e.key === " ") {
+            e.preventDefault();
+            closeIntro();
+          }
         });
+        /* auto-launch (matches the fill animation inside the Launch button) */
+        var autoTimer = setTimeout(closeIntro, AUTO_MS);
       })();
 
       /* =========================================================
@@ -1226,12 +1357,15 @@
         function setCSV(name, text) {
           activeFileName = name;
           loadedCSV = text;
-          fileLabel.textContent = "Loaded: " + name;
+          fileLabel.textContent = "Loaded: " + name + " — drop your own to replace";
         }
+        /* Pre-load the broken sample so the very first click works */
+        setCSV("q1_sample_messy_data.csv", sampleCSV);
         sampleBtn.addEventListener("click", function () {
           setCSV("q1_sample_messy_data.csv", sampleCSV);
           statsBox.style.display = "none";
           outputBox.style.display = "none";
+          questionInput.value = "";
         });
         fileInput.addEventListener("change", function (e) {
           var file = e.target.files[0];
@@ -1259,7 +1393,6 @@
         }
         analyzeBtn.addEventListener("click", function () {
           var csv = loadedCSV || sampleCSV;
-          if (!loadedCSV) setCSV("sample_data.csv", sampleCSV);
           analyzeBtn.disabled = true;
           analyzeBtn.textContent = "Sweeping data...";
           setTimeout(function () {
@@ -1282,7 +1415,7 @@
               '<span class="stat-pill">📊 Rows: ' + totalRows + "</span>" +
               '<span class="stat-pill">🧹 Duplicates Dropped: ' + duplicates + "</span>" +
               '<span class="stat-pill">⚠️ Corrupt Values Swept: ' + missingValues + "</span>" +
-              '<span class="stat-pill">🧠 Engine: Sweep.1 (306M)</span>';
+              '<span class="stat-pill">🧠 Engine: Sweep.1 (306M)</span>";
             var userQuestion = questionInput.value.trim();
             var reportText = "";
             if (userQuestion) {
@@ -1306,140 +1439,48 @@
       })();
 
       /* =========================================================
-         4. AUTH & DEMO ACCOUNT LOGIC (LOCAL STORAGE)
+         4. BUILD-LOG MODAL & MOBILE NAV
          ========================================================= */
-      var USERS_KEY = "sweep_ai_users";
-      var SESSION_KEY = "sweep_ai_session";
-      function $(s) { return document.querySelector(s); }
-      function $$(s) { return document.querySelectorAll(s); }
-      function readJSON(key, fallback) {
-        try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; }
-        catch (e) { return fallback; }
-      }
-      var currentUser = readJSON(SESSION_KEY, null);
-      function getUsers() { return readJSON(USERS_KEY, []); }
-      function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
-      async function hashPassword(password) {
-        if (window.crypto && crypto.subtle) {
-          var data = new TextEncoder().encode(password);
-          var digest = await crypto.subtle.digest("SHA-256", data);
-          return Array.from(new Uint8Array(digest)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      (function () {
+        function $(s) { return document.querySelector(s); }
+
+        /* "How we're building it" modal */
+        var buildModal = $("#buildModal");
+        function openBuildModal() {
+          buildModal.hidden = false;
+          buildModal.setAttribute("aria-hidden", "false");
+          document.body.classList.add("modal-open");
+          setTimeout(function () { $("#closeBuildModal").focus(); }, 40);
         }
-        return btoa(unescape(encodeURIComponent(password)));
-      }
-      function makeId() {
-        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-        return "user-" + Date.now() + "-" + Math.random().toString(16).slice(2);
-      }
-      function openModal() {
-        var modal = $("#authModal");
-        modal.hidden = false;
-        modal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("modal-open");
-        setTimeout(function () {
-          var first = $("#loginForm").hidden ? $("#signupName") : $("#loginEmail");
-          first.focus();
-        }, 40);
-      }
-      function closeModal() {
-        var modal = $("#authModal");
-        modal.hidden = true;
-        modal.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("modal-open");
-      }
-      function setAuthMode(mode, message) {
-        var login = mode === "login";
-        $("#loginForm").hidden = !login;
-        $("#signupForm").hidden = login;
-        $("#loginTab").classList.toggle("selected", login);
-        $("#signupTab").classList.toggle("selected", !login);
-        $("#authTitle").textContent = login ? "Welcome back." : "Make an account.";
-        $("#authIntro").textContent = login ? "Log in to your demo account." : "It takes ten seconds and nothing leaves your browser.";
-        $("#authMessage").textContent = message || "";
-      }
-      function updateAuthButtons() {
-        var first = currentUser ? currentUser.name.split(" ")[0] : "";
-        $("#loginButton").textContent = currentUser ? "Hi, " + first : "Log in";
-        $("#signupButton").textContent = currentUser ? "Log out" : "Sign up";
-        $("#mobileSignupButton").textContent = currentUser ? "Log out" : "Sign up";
-      }
-      function setSession(user) {
-        currentUser = { id: user.id, name: user.name, email: user.email };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
-        updateAuthButtons();
-      }
-      function logOut() {
-        currentUser = null;
-        localStorage.removeItem(SESSION_KEY);
-        updateAuthButtons();
-      }
-      function openSignup() {
-        if (currentUser) { logOut(); return; }
-        setAuthMode("signup");
-        openModal();
-      }
-      $("#loginButton").addEventListener("click", function () {
-        if (currentUser) { $("#about").scrollIntoView({ behavior: "smooth" }); return; }
-        setAuthMode("login");
-        openModal();
-      });
-      ["#signupButton", "#mobileSignupButton", "#aboutSignupButton", "#joinSignupButton"].forEach(function (sel) {
-        var el = $(sel);
-        if (el) {
-          el.addEventListener("click", function () {
-            $("#mobileNav").hidden = true;
-            $("#menuButton").setAttribute("aria-expanded", "false");
-            openSignup();
-          });
+        function closeBuildModal() {
+          buildModal.hidden = true;
+          buildModal.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("modal-open");
         }
-      });
-      $("#loginTab").addEventListener("click", function () { setAuthMode("login"); });
-      $("#signupTab").addEventListener("click", function () { setAuthMode("signup"); });
-      $("#closeModal").addEventListener("click", closeModal);
-      $("#authModal").addEventListener("click", function (e) { if (e.target === $("#authModal")) closeModal(); });
-      $("#loginForm").addEventListener("submit", async function (e) {
-        e.preventDefault();
-        var email = $("#loginEmail").value.trim().toLowerCase();
-        var password = $("#loginPassword").value;
-        var user = getUsers().find(function (u) { return u.email === email; });
-        if (!user) { $("#authMessage").textContent = "There's no demo account with that email."; return; }
-        if ((await hashPassword(password)) !== user.passwordHash) { $("#authMessage").textContent = "That password doesn't match."; return; }
-        setSession(user);
-        $("#loginForm").reset();
-        closeModal();
-      });
-      $("#signupForm").addEventListener("submit", async function (e) {
-        e.preventDefault();
-        var name = $("#signupName").value.trim();
-        var email = $("#signupEmail").value.trim().toLowerCase();
-        var password = $("#signupPassword").value;
-        if (password.length < 6) { $("#authMessage").textContent = "Use at least 6 characters."; return; }
-        var users = getUsers();
-        if (users.some(function (u) { return u.email === email; })) { $("#authMessage").textContent = "That email already has an account."; return; }
-        var user = { id: makeId(), name: name, email: email, passwordHash: await hashPassword(password) };
-        users.push(user);
-        saveUsers(users);
-        setSession(user);
-        $("#signupForm").reset();
-        closeModal();
-      });
-      // Mobile Nav
-      $("#menuButton").addEventListener("click", function () {
-        var menu = $("#mobileNav");
-        var open = !menu.hidden;
-        menu.hidden = open;
-        $("#menuButton").setAttribute("aria-expanded", String(!open));
-      });
-      $$(".mobile-nav a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          $("#mobileNav").hidden = true;
-          $("#menuButton").setAttribute("aria-expanded", "false");
+        $("#howBuildBtn").addEventListener("click", openBuildModal);
+        $("#closeBuildModal").addEventListener("click", closeBuildModal);
+        buildModal.addEventListener("click", function (e) {
+          if (e.target === buildModal) closeBuildModal();
         });
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !$("#authModal").hidden) closeModal();
-      });
-      updateAuthButtons();
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !buildModal.hidden) closeBuildModal();
+        });
+
+        /* Mobile nav */
+        var menuButton = $("#menuButton");
+        var mobileNav = $("#mobileNav");
+        menuButton.addEventListener("click", function () {
+          var open = !mobileNav.hidden;
+          mobileNav.hidden = open;
+          menuButton.setAttribute("aria-expanded", String(!open));
+        });
+        mobileNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileNav.hidden = true;
+            menuButton.setAttribute("aria-expanded", "false");
+          });
+        });
+      })();
     </script>
   </body>
 </html>
